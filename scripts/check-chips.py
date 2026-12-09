@@ -21,6 +21,9 @@ RULE = re.compile(r"\.sbadge[^{]*\{[^}]*\}", re.S)
 MEDIA = re.compile(r"@media \(max-width:\s*760px\)\s*\{")
 
 DONE = {
+    "2026-06/grade-it-before-they-do-evals-2026-06-24.html": (
+        "margin", "accent", "sage", "violet",
+    ),
     "2026-06/cost-and-latency-two-dials-2026-06-25.html": (
         "margin", "accent", "sage", "violet",
     ),
@@ -33,7 +36,6 @@ DONE = {
 }
 
 LEGACY = (
-    "2026-06/grade-it-before-they-do-evals-2026-06-24.html",
     "2026-06/make-the-model-hand-you-json-2026-06-23.html",
     "2026-06/retrieval-without-the-hype-2026-06-26.html",
     "2026-06/same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html",
