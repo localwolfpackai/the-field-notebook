@@ -16,6 +16,7 @@
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
+      --line:       oklch(0.86 0.03 80);
       --paper:      oklch(0.985 0.012 85);
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
@@ -233,7 +234,10 @@
       align-items: start;
       margin-bottom: 3rem;
     }
-    @media (max-width: 760px) { section.intro { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) {
+      section.intro { grid-template-columns: 1fr; }
+      body { background-attachment: scroll; }
+    }
     .intro p { max-width: var(--measure); }
     .intro p + p { margin-top: 0.9rem; }
     .intro .lede::first-letter {
@@ -310,6 +314,7 @@
       margin: 0 0 3rem;
       scroll-margin-top: 2rem;
     }
+    .demo + .hack { margin-top: 3rem; }
     @media (max-width: 640px) { .hack { grid-template-columns: minmax(0, 1fr); } }
 
     .hack .nbr {
@@ -403,7 +408,7 @@
     /* Try-it sidecards */
     .tryit {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
       background: var(--sage-wash);
@@ -425,7 +430,7 @@
 
     .heads-up {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
       background: var(--margin-soft);
@@ -472,6 +477,7 @@
     }
     .demo .demo-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
@@ -498,7 +504,7 @@
 
     .demo .demo-split {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 0;
     }
     @media (max-width: 700px) { .demo .demo-split { grid-template-columns: 1fr; } }
@@ -512,6 +518,7 @@
       padding: 1rem 1.05rem;
       margin: 0;
       overflow-x: auto;
+      min-width: 0;
       white-space: pre;
       min-height: 14rem;
       border-right: 1px solid oklch(0.18 0.01 60);
@@ -617,7 +624,7 @@
     /* ── Side-by-side model compare ─────────────────────── */
     .compare {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 1rem;
       margin: 1rem 0;
     }
@@ -682,7 +689,7 @@
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.15rem; margin-top: 0.15rem; }
     .phone .s-list { padding: 0.7rem 0.8rem; display: grid; gap: 0.55rem; }
     .phone .s-row {
-      display: grid; grid-template-columns: 28px 1fr auto; gap: 0.55rem; align-items: center;
+      display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0.55rem; align-items: center;
       background: var(--paper-alt);
       border: 1px solid oklch(0.88 0.02 80);
       border-radius: 10px;
@@ -725,7 +732,7 @@
     }
     .cheat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); justify-content: start;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); justify-content: start;
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
@@ -781,12 +788,17 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-      .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
     .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt, oklch(0.96 0.018 85)); border: 1px solid oklch(0.86 0.03 80);
-      border-left: 3px solid var(--pill-c, oklch(0.55 0.02 80)); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft, #5a544a); white-space: nowrap; }
-    .sbadge b { color: var(--ink, #2a261f); font-weight: 600; }
+      background: var(--paper-alt); border: 1px solid var(--line);
+      border-left: 3px solid var(--ink-mute); border-radius: 5px;
+      padding: 0.22em 0.55em; color: var(--ink-soft); }
+    .sbadge b { color: var(--ink); font-weight: 600; }
+    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
+    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
+    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
+    .sbadge.violet { border-left-color: var(--violet); background: var(--violet-wash); }
       .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
       font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
       text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
@@ -829,11 +841,12 @@
       </div>
 
       <div class="badges" aria-label="stack badges">
-        <span class="sbadge" style="--pill-c:#D97757"><b>Claude</b> messages.create</span>
-        <span class="sbadge" style="--pill-c:#4285F4"><b>Gemini</b> responseSchema</span>
-        <span class="sbadge" style="--pill-c:#3E67B1"><b>Zod</b> 3.x</span>
-        <span class="sbadge" style="--pill-c:#3178C6"><b>TypeScript</b> strict</span>
+        <span class="sbadge margin"><b>Claude</b></span>
+        <span class="sbadge accent"><b>Gemini</b></span>
+        <span class="sbadge sage"><b>Zod</b></span>
+        <span class="sbadge violet"><b>TypeScript</b></span>
       </div>
+      <p class="chip-note">Claude messages.create. Gemini responseSchema. Zod 3.x. TypeScript strict.</p>
 
       <div class="meta-row">
         <span><b>Read</b> · ~12 min</span>
@@ -905,7 +918,7 @@
     </div>
 
     <!-- MOVE 1 -->
-    <article class="hack" id="h1" style="margin-top:3rem;">
+    <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
         <h2>Stop parsing prose &mdash; the cheapest reliability win is asking for the object, not the answer. <span class="pill model">model</span></h2>
