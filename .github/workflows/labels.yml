@@ -1,3 +1,6 @@
+# Adds labels to every pull request from its branch name and the files it changes.
+# The rules live in .github/labeler.yml. What each label means: AGENTS.md section 7.
+
 name: Labels
 
 on:

@@ -1,3 +1,6 @@
+# Every link in every HTML and Markdown file must resolve. Uses lychee, GitHub only.
+# Google Fonts and a few private GitHub pages are skipped on purpose (the --exclude lines).
+
 name: Link check
 
 on:

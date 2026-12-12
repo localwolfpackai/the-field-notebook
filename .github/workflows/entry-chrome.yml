@@ -1,3 +1,7 @@
+# Back link, card edges, and phone background on two May guides (collaboration loop, undo book).
+# Runs only when those two files or the script change. Local: python3 scripts/check-entry-chrome.py
+# Run every local check at once: scripts/check.sh
+
 name: Entry chrome
 
 on:

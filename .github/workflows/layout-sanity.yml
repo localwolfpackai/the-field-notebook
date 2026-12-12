@@ -1,3 +1,7 @@
+# Focus rings and phone breakpoints are real CSS the browser applies, on every HTML page.
+# Local: python3 scripts/check-layout-sanity.py
+# Run every local check at once: scripts/check.sh
+
 name: Layout sanity
 
 on:

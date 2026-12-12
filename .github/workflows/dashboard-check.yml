@@ -1,3 +1,8 @@
+# Health dashboard stays on notebook tokens and one-word pills, and old facts stay gone.
+# Runs when the dashboard, its script, or SKILL.md changes. Can also be started by hand.
+# Local: python3 scripts/check-dashboard.py
+# Run every local check at once: scripts/check.sh
+
 name: Dashboard check
 
 on:

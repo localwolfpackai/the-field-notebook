@@ -23,6 +23,28 @@ SKILL.md      ← the routine brief that generated all of this
 
 Full catalog with per-entry summaries: [DOCS.md](DOCS.md).
 
+## Run it
+
+Open `index.html` in a browser. To see it the way GitHub Pages serves it, serve the folder:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/`.
+
+Run every check before you push:
+
+```bash
+scripts/check.sh
+```
+
+Python 3 only, nothing to install.
+
+## Where it deploys
+
+GitHub Pages serves `main` at [localwolfpackai.github.io/the-field-notebook](https://localwolfpackai.github.io/the-field-notebook/). Merging to `main` publishes.
+
 ---
 
 —Lupo · The Mess is the Method
