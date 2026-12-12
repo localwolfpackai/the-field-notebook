@@ -16,6 +16,7 @@
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
+      --line:       oklch(0.86 0.03 80);
       --paper:      oklch(0.985 0.012 85);
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
@@ -237,7 +238,10 @@
       align-items: start;
       margin-bottom: 3rem;
     }
-    @media (max-width: 760px) { section.intro { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) {
+      section.intro { grid-template-columns: 1fr; }
+      body { background-attachment: scroll; }
+    }
     .intro p { max-width: var(--measure); }
     .intro p + p { margin-top: 0.9rem; }
     .intro .lede::first-letter {
@@ -314,6 +318,7 @@
       margin: 0 0 3rem;
       scroll-margin-top: 2rem;
     }
+    .demo + .hack { margin-top: 3rem; }
     @media (max-width: 640px) { .hack { grid-template-columns: minmax(0, 1fr); } }
 
     .hack .nbr {
@@ -393,6 +398,7 @@
       margin: 0;
       padding: 1rem 1.1rem;
       overflow-x: auto;
+      min-width: 0;
       line-height: 1.55;
       tab-size: 2;
       white-space: pre;
@@ -410,7 +416,7 @@
     /* Try-it sidecards */
     .tryit {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
       background: var(--sage-wash);
@@ -432,7 +438,7 @@
 
     .heads-up {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
       background: var(--margin-soft);
@@ -479,6 +485,7 @@
     }
     .demo .demo-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
@@ -510,10 +517,11 @@
       letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute);
       margin-bottom: 0.55rem;
     }
-    .qs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
+    .qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
     @media (max-width: 560px) { .qs { grid-template-columns: 1fr; } }
     .qbtn {
       text-align: left;
+      min-width: 0;
       background: var(--paper);
       border: 1px solid oklch(0.88 0.02 80);
       border-radius: var(--radius-sm);
@@ -534,7 +542,7 @@
     }
     .chunk {
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       gap: 0.7rem;
       align-items: center;
       background: var(--paper);
@@ -549,7 +557,7 @@
       background: var(--paper-deep); padding: 0.2em 0.5em; border-radius: 999px;
       white-space: nowrap;
     }
-    .chunk .txt { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.35; }
+    .chunk .txt { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.35; min-width: 0; }
     .chunk .score {
       font-family: 'Geist Mono', monospace; font-size: 0.78rem; font-weight: 600;
       color: var(--ink-mute); white-space: nowrap;
@@ -579,11 +587,11 @@
     /* ── Pipeline strip ─────────────────────── */
     .pipe {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 0.5rem;
       margin: 1rem 0;
     }
-    @media (max-width: 680px) { .pipe { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 680px) { .pipe { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
     .pipe .step {
       background: var(--paper);
       border: 1px solid oklch(0.88 0.02 80);
@@ -591,6 +599,7 @@
       padding: 0.7rem 0.6rem;
       position: relative;
       text-align: center;
+      min-width: 0;
     }
     .pipe .step .n {
       font-family: 'Geist Mono', monospace; font-size: 0.6rem;
@@ -608,11 +617,12 @@
     /* ── Side-by-side model compare ─────────────────────── */
     .compare {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 1rem;
       margin: 1rem 0;
     }
-    @media (max-width: 720px) { .compare { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+    .compare .col { min-width: 0; }
     .compare .col h4 {
       font-family: 'Geist Mono', monospace;
       font-size: 0.78rem;
@@ -654,7 +664,7 @@
     /* ── Mobile mock ─────────────────────── */
     .phone-wrap {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 1.5rem;
       align-items: center;
       margin: 1.1rem 0;
@@ -707,7 +717,7 @@
     .phone .s-list { padding: 0.6rem 0.8rem; display: grid; gap: 0.45rem; }
     .phone .s-cap { font-family: 'Geist Mono', monospace; font-size: 0.52rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); padding: 0 0.85rem; }
     .phone .s-cite {
-      display: grid; grid-template-columns: 18px 1fr; gap: 0.4rem; align-items: start;
+      display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0.4rem; align-items: start;
       background: var(--hit-wash);
       border: 1px solid oklch(0.84 0.06 150);
       border-radius: 9px;
@@ -749,7 +759,7 @@
     }
     .cheat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); justify-content: start;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); justify-content: start;
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
@@ -805,12 +815,17 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-      .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
     .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt, oklch(0.96 0.018 85)); border: 1px solid oklch(0.86 0.03 80);
-      border-left: 3px solid var(--pill-c, oklch(0.55 0.02 80)); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft, #5a544a); white-space: nowrap; }
-    .sbadge b { color: var(--ink, #2a261f); font-weight: 600; }
+      background: var(--paper-alt); border: 1px solid var(--line);
+      border-left: 3px solid var(--ink-mute); border-radius: 5px;
+      padding: 0.22em 0.55em; color: var(--ink-soft); }
+    .sbadge b { color: var(--ink); font-weight: 600; }
+    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
+    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
+    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
+    .sbadge.violet { border-left-color: var(--violet); background: var(--violet-wash); }
       .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
       font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
       text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
@@ -853,11 +868,12 @@
       </div>
 
       <div class="badges" aria-label="stack badges">
-        <span class="sbadge" style="--pill-c:#D97757"><b>Claude</b> embeddings + messages</span>
-        <span class="sbadge" style="--pill-c:#4285F4"><b>Gemini</b> text-embedding-004</span>
-        <span class="sbadge" style="--pill-c:#4169E1"><b>pgvector</b> Postgres</span>
-        <span class="sbadge" style="--pill-c:#2EA043"><b>cosine</b> similarity</span>
+        <span class="sbadge margin"><b>Claude</b></span>
+        <span class="sbadge accent"><b>Gemini</b></span>
+        <span class="sbadge sage"><b>pgvector</b></span>
+        <span class="sbadge violet"><b>cosine</b></span>
       </div>
+      <p class="chip-note">Claude embeddings and messages. Gemini text-embedding-004. pgvector on Postgres. Cosine similarity.</p>
 
       <div class="meta-row">
         <span><b>Read</b> · ~11 min</span>
@@ -943,7 +959,7 @@
     </div>
 
     <!-- MOVE 1 -->
-    <article class="hack" id="h1" style="margin-top:3rem;">
+    <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
         <h2>First, check if you even need a database &mdash; most "RAG" problems are a paste-the-doc problem. <span class="pill data">data</span></h2>
