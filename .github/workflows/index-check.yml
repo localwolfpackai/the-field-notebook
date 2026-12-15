@@ -1,3 +1,7 @@
+# Index density: one-word pills, the phone-safe catalog grid, token borders, no inline styles or hex.
+# Runs when index.html or the script changes. Local: python3 scripts/check-index.py
+# Run every local check at once: scripts/check.sh
+
 name: Index check
 
 on:

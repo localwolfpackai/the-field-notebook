@@ -49,3 +49,34 @@ Labels let Lupo scan the pull request list and see what each one is, who made it
 **Also available:** `bug` for something broken on the live site, and `repo-hygiene` for branch and repo cleanup.
 
 Use only these. If none fits, say so in the description instead of making a new label.
+
+## 8. Run it
+- Open `index.html` in a browser. That is the whole site. No install, no build.
+- To check it the way GitHub Pages serves it, serve the folder: `python3 -m http.server 8000`, then open `http://localhost:8000/`.
+- Run every check before you push: `scripts/check.sh`. Each `scripts/check-*.py` is one GitHub check. They use the Python 3 standard library only.
+
+## 9. Stack
+- Plain HTML and CSS, one self-contained file per page. Fonts come from Google Fonts. Nothing else loads from outside.
+- No `package.json` and no npm on purpose (see section 1). Do not add one to get a `check` script; `scripts/check.sh` is the check script.
+- Checks: Python 3 scripts in `scripts/`, run by GitHub Actions in `.github/workflows/`. Links are checked by lychee in GitHub only.
+- Deploys: GitHub Pages serves `main` at https://localwolfpackai.github.io/the-field-notebook/. Merging to `main` publishes. Agents never merge.
+
+## 10. Where things live
+- `index.html`: the landing page and catalog.
+- `2026-05/`, `2026-06/`, `2026-07/`: the 34 guides, one HTML file each, named `kebab-slug-YYYY-MM-DD.html`.
+- `drafts/`: unpublished guides. Not linked from the index.
+- `ship-*/`: launch kits (social card, launch cards, notes).
+- `smart-project-analysis/`: the health dashboard and its notes.
+- `scripts/`: the checks, `check.sh` to run them all, and `branch-cleanup.sh` (section 6).
+- `.github/workflows/`: one workflow per check, plus `labels.yml`. `.github/labeler.yml` maps branches and files to labels.
+- `.cursor/rules/`: the same house rules, written for Cursor.
+- `DESIGN.md`: the look and the tokens. `DOCS.md`: catalog, house style, how to add a guide. `SKILL.md`: the routine brief that wrote the guides. `AUDIT.md`: an older spacing audit.
+
+## 11. Gotchas
+- Every page carries its own copy of the `:root` tokens. Changing a token means changing it in each file you touch. There is no shared stylesheet to edit.
+- The checks are path-filtered. A pull request only runs the checks for the files it touches, so a green pull request does not mean every check ran. Run `scripts/check.sh`.
+- `check-chips.py` keeps two lists, DONE and LEGACY. When you restyle a guide's chips, move its line from LEGACY to DONE with the chip colors in order, or the check fails.
+- `check-entry-chrome.py` and `check-field-stamp.py` each watch named files only. `check-dashboard.py` fails on old phrases coming back to the dashboard, so do not paste stale counts or dates into it.
+- The link check runs on every `.html` and `.md` change. A broken link in a doc fails the pull request.
+- Labels come from the branch name. A branch that does not start with `claude/`, `cursor/`, or `jules` gets no author label.
+- `.gitignore` drops every `*.txt` file. Use `.md` for notes you want kept.

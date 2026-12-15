@@ -1,3 +1,7 @@
+# Keeps the May field notebook's rubber stamp off the headline and its tags to one word.
+# Runs only when that page or the script changes. Local: python3 scripts/check-field-stamp.py
+# Run every local check at once: scripts/check.sh
+
 name: Field stamp check
 
 on:

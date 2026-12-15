@@ -1,3 +1,7 @@
+# Title chips (.sbadge) on every guide: one word each, token colors, no hex.
+# Runs when a guide or scripts/check-chips.py changes. Local: python3 scripts/check-chips.py
+# Run every local check at once: scripts/check.sh
+
 name: Chip check
 
 on:

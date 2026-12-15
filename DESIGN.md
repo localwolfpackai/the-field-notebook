@@ -95,3 +95,12 @@ Every page includes this, placed with the reset so a tab stop is visible on crea
 
 ## 7. Launch card
 `ship-2026-07-25-launch/social-card.html` is a 1200×630 artboard, not a flowing page. Pixel sizes stay on the board so a screenshot of `.card` is the social image. `.stage` uses `aspect-ratio: 1200 / 630` and `container-type: inline-size`. The card is `position: absolute` inside that stage and scaled with `scale(calc(100cqw / 1200px))`, so the unscaled 1200px box does not widen the page and a phone shows the whole card. Colors on that file are the tokens above. Tape and shadow are the same hues at partial opacity (`oklch(... / 0.55)`), not a new palette and not hex.
+
+## 8. Where the styles live
+The look in one line: cream notebook paper with ruled lines, ink-colored text, a red-pen margin, and an electric blue for actions.
+
+- Every page keeps its CSS in one `<style>` block in its own `<head>`. There is no shared stylesheet.
+- The tokens in section 1 sit in each page's `:root`. `index.html` defines the spacing scale in section 3. Guides also carry the code-block tokens. When a page is missing a token, copy it from the latest guide or the index, never retype the value.
+- New guides start from the latest guide in the newest `YYYY-MM/` folder (see `AGENTS.md` section 3), so they inherit the same block.
+- The launch card's styles live in `ship-2026-07-25-launch/social-card.html` (section 7).
+- The scripts in `scripts/` hold the rules that are checked: chips, index density, focus rings, phone breakpoints. `.cursor/rules/` repeats them for Cursor.
