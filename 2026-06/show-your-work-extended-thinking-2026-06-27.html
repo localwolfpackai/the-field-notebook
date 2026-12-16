@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Show Your Work — Ten Moves for Extended Thinking, the Scratchpad You Can Finally See · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: flip one switch and the model stops guessing out loud and starts reasoning on a scratchpad first. Ten moves to turn on extended thinking, set a budget that doesn't bankrupt you, stream the thoughts, keep the blocks across tool calls, and know when NOT to use it." />
-  <meta property="og:title" content="Show Your Work — Extended Thinking, the Scratchpad You Can Finally See" />
-  <meta property="og:description" content="One switch turns Claude's silent reasoning into a visible scratchpad. Ten moves: enable it, budget it, stream it, preserve it across tools, and decide when it's worth the tokens." />
+  <title>Show Your Work. Ten moves for extended thinking, the scratchpad you can finally see · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Field guide: add one field and Claude writes a thinking block before the answer. Ten moves to turn it on, set a budget, stream the scratchpad, keep the blocks across tool calls, and leave it off when the task is easy." />
+  <meta property="og:title" content="Show Your Work. Extended thinking, the scratchpad you can finally see" />
+  <meta property="og:description" content="Add one field and Claude writes a thinking block before the answer. Ten moves: turn it on, budget it, stream it, keep it across tools, and leave it off when the task is easy." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,6 +16,7 @@
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
+      --line:       oklch(0.86 0.03 80);
       --paper:      oklch(0.985 0.012 85);
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
@@ -40,7 +41,7 @@
       --code-green: oklch(0.80 0.13 145);
       --code-violet:oklch(0.78 0.12 300);
 
-      /* feature identity — thinking violet, answer sage */
+      /* feature identity: thinking violet, answer sage */
       --think:      oklch(0.55 0.16 300);
       --think-wash: oklch(0.94 0.05 300);
       --think-ink:  oklch(0.42 0.16 300);
@@ -241,7 +242,10 @@
       align-items: start;
       margin-bottom: 3rem;
     }
-    @media (max-width: 760px) { section.intro { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) {
+      section.intro { grid-template-columns: minmax(0, 1fr); }
+      body { background-attachment: scroll; }
+    }
     .intro p { max-width: var(--measure); }
     .intro p + p { margin-top: 0.9rem; }
     .intro .lede::first-letter {
@@ -303,6 +307,7 @@
       color: var(--margin);
       letter-spacing: 0.04em;
     }
+    .toc li .toc-line { min-width: 0; }
     .toc a {
       color: var(--ink);
       text-decoration: none;
@@ -318,6 +323,7 @@
       margin: 0 0 3rem;
       scroll-margin-top: 2rem;
     }
+    .demo + .hack { margin-top: 3rem; }
     @media (max-width: 640px) { .hack { grid-template-columns: minmax(0, 1fr); } }
 
     .hack .nbr {
@@ -376,7 +382,7 @@
     .term .bar {
       background: oklch(0.30 0.012 60);
       padding: 0.5rem 0.9rem;
-      display: flex; gap: 0.45rem; align-items: center;
+      display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap;
       border-bottom: 1px solid oklch(0.18 0.01 60);
     }
     .term .bar .d {
@@ -392,6 +398,8 @@
       font-family: 'Geist Mono', monospace;
       font-size: 0.74rem;
       letter-spacing: 0.04em;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .term pre {
       margin: 0;
@@ -412,7 +420,7 @@
     /* Try-it sidecards */
     .tryit {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
       background: var(--sage-wash);
@@ -434,7 +442,7 @@
 
     .heads-up {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
       background: var(--margin-soft);
@@ -646,8 +654,8 @@
     .ptable td.no { color: var(--margin); }
 
     /* ── Budget-by-task chips ─────────────────────── */
-    .bank { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
-    @media (max-width: 640px) { .bank { grid-template-columns: 1fr; } }
+    .bank { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin: 1rem 0; }
+    @media (max-width: 760px) { .bank { grid-template-columns: minmax(0, 1fr); } }
     .bank .set { background: var(--paper); border: 1px solid oklch(0.88 0.02 80); border-radius: var(--radius-md); padding: 0.85rem 0.95rem; }
     .bank .set h5 {
       font-family: 'Geist Mono', monospace; font-size: 0.68rem;
@@ -671,12 +679,12 @@
     /* ── Mobile mock (phone with thinking drawer) ────────── */
     .phone-wrap {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 1.4rem;
       align-items: center;
       margin: 1.1rem 0;
     }
-    @media (max-width: 560px) { .phone-wrap { grid-template-columns: 1fr; justify-items: center; } .phone-wrap .phone-cap { justify-self: start; } }
+    @media (max-width: 760px) { .phone-wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; } .phone-wrap .phone-cap { justify-self: start; } }
     .phone {
       width: 200px;
       background: oklch(0.16 0.01 60);
@@ -742,7 +750,7 @@
     .phone .answer .as { font-size: 0.56rem; color: var(--ink-soft); margin-top: 0.2rem; }
     @media (prefers-reduced-motion: reduce) { .phone .drawer .dh .spin { animation: none; } }
 
-    .phone-cap { max-width: 42ch; }
+    .phone-cap { max-width: 42ch; min-width: 0; }
     .phone-cap p { font-size: 0.95rem; }
     .phone-cap .scribble { margin-top: 0.6rem; }
 
@@ -770,7 +778,7 @@
     }
     .cheat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); justify-content: start;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); justify-content: start;
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
@@ -826,12 +834,17 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-      .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
     .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt, oklch(0.96 0.018 85)); border: 1px solid oklch(0.86 0.03 80);
-      border-left: 3px solid var(--pill-c, oklch(0.55 0.02 80)); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft, #5a544a); white-space: nowrap; }
-    .sbadge b { color: var(--ink, #2a261f); font-weight: 600; }
+      background: var(--paper-alt); border: 1px solid var(--line);
+      border-left: 3px solid var(--ink-mute); border-radius: 5px;
+      padding: 0.22em 0.55em; color: var(--ink-soft); }
+    .sbadge b { color: var(--ink); font-weight: 600; }
+    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
+    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
+    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
+    .sbadge.violet { border-left-color: var(--violet); background: var(--violet-wash); }
       .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
       font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
       text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
@@ -857,13 +870,12 @@
         <a class="home" href="../index.html">← all entries</a>
       </div>
 
-      <h1>Show your <span class="accent">work</span> &mdash; extended thinking, the scratchpad you can finally see.</h1>
+      <h1>Show your <span class="accent">work</span>. Extended thinking, the scratchpad you can finally see.</h1>
 
       <p class="deck">
-        Flip one field in the request and the model stops blurting an answer and starts
-        <strong>reasoning on a scratchpad first</strong> &mdash; a visible <code>thinking</code> block
-        before the real reply. Ten moves to turn it on, hand it a budget that doesn't bankrupt you,
-        stream the thoughts live, keep them across tool calls, and know the times you should leave it off.
+        Add one field and Claude writes a <code>thinking</code> block before the reply.
+        Ten moves: turn it on, set a budget, stream the scratchpad, keep the blocks across tool calls,
+        and leave it off when the task is easy.
       </p>
 
       <div class="byline">
@@ -872,11 +884,12 @@
       </div>
 
       <div class="badges" aria-label="stack badges">
-        <span class="sbadge" style="--pill-c:#8250DF"><b>Claude</b> Extended Thinking</span>
-        <span class="sbadge" style="--pill-c:#D97757"><b>budget tokens</b> 1024 min</span>
-        <span class="sbadge" style="--pill-c:#2EA043"><b>SDK</b> anthropic</span>
-        <span class="sbadge" style="--pill-c:#4285F4"><b>billed as</b> output tokens</span>
+        <span class="sbadge margin"><b>Claude</b></span>
+        <span class="sbadge accent"><b>budget</b></span>
+        <span class="sbadge sage"><b>SDK</b></span>
+        <span class="sbadge violet"><b>output</b></span>
       </div>
+      <p class="chip-note">Claude extended thinking. The budget floor is 1,024 tokens. The SDK is Anthropic. Thinking is billed as output.</p>
 
       <div class="meta-row">
         <span><b>Read</b> · ~10 min</span>
@@ -889,40 +902,37 @@
     <section class="intro">
       <div>
         <p class="lede">
-          For a year I treated the model like a vending machine: prompt in, answer out, and if the
-          answer was wrong I just shook the machine harder. Extended thinking changed that. It's one
-          field &mdash; <code>thinking: { type: "enabled", budget_tokens: N }</code> &mdash; and it
-          tells the model to <em>think before it speaks</em>, on a scratchpad you actually get to read.
+          For a year I treated the model like a vending machine. Prompt in, answer out, and if the
+          answer was wrong I shook it harder. Extended thinking is one field,
+          <code>thinking: { type: "enabled", budget_tokens: N }</code>. The model thinks before it
+          speaks, and you get the scratchpad.
         </p>
         <p>
-          What comes back isn't one block of text anymore. It's two: a <strong>thinking</strong> block
-          where the model works the problem out in the open, then the normal <strong>answer</strong>
-          block built on top of that work. On a gnarly puzzle the difference is night and day &mdash;
-          the same model that confidently flubbed it cold gets it right when it's allowed to show its
-          steps first.
+          The response is two blocks. A <strong>thinking</strong> block where the model works the
+          problem, then a <strong>text</strong> block with the answer. On a hard puzzle, the same model
+          that flubbed it cold gets it right after it shows the steps.
         </p>
         <p>
-          But it isn't free and it isn't always right. Those thinking tokens are billed as output, they
-          eat your context window, and on a "what's the capital of France" they're pure waste. Ten moves
-          below: enable it, budget it, stream it, preserve it across tools, and &mdash; the move most
-          guides skip &mdash; turn it <em>off</em> when the task doesn't earn it. The panel under this
-          intro is live: drag the budget and watch where your tokens go.
+          Thinking tokens bill as output and sit in the context window. On "what's the capital of
+          France" they are waste. Turn it on, set a budget, stream it, pass the blocks back across
+          tools, and turn it off when the task does not earn it. Drag the budget in the panel and
+          watch where the tokens go.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>The ten moves ↓</h3>
         <ol>
-          <li><span class="pill setup">setup</span> <a href="#h1">Flip the one switch — enable thinking</a></li>
-          <li><span class="pill read">read</span> <a href="#h2">Read the new shape — two blocks, not one</a></li>
-          <li><span class="pill budget">budget</span> <a href="#h3">Set a budget that fits the task</a></li>
-          <li><span class="pill think">think</span> <a href="#h4">Watch it work — stream the thinking</a></li>
-          <li><span class="pill budget">budget</span> <a href="#h5">Count the tokens — it's billed as output</a></li>
-          <li><span class="pill gotcha">gotcha</span> <a href="#h6">Drop the knobs it can't use anymore</a></li>
-          <li><span class="pill tools">tools</span> <a href="#h7">Keep the blocks alive across tool calls</a></li>
-          <li><span class="pill gotcha">gotcha</span> <a href="#h8">Don't panic at a redacted block</a></li>
-          <li><span class="pill read">read</span> <a href="#h9">Know when NOT to think</a></li>
-          <li><span class="pill think">think</span> <a href="#h10">Pair it with an eval — prove it earned the tokens</a></li>
+          <li><span class="toc-line"><span class="pill setup">setup</span> <a href="#h1">Flip the one switch. Enable thinking</a></span></li>
+          <li><span class="toc-line"><span class="pill read">read</span> <a href="#h2">Read the new shape. Thinking, then text</a></span></li>
+          <li><span class="toc-line"><span class="pill budget">budget</span> <a href="#h3">Set a budget that fits the task</a></span></li>
+          <li><span class="toc-line"><span class="pill think">think</span> <a href="#h4">Watch it work. Stream the thinking</a></span></li>
+          <li><span class="toc-line"><span class="pill budget">budget</span> <a href="#h5">Count the tokens. Billed as output</a></span></li>
+          <li><span class="toc-line"><span class="pill gotcha">gotcha</span> <a href="#h6">Drop the knobs it can't use anymore</a></span></li>
+          <li><span class="toc-line"><span class="pill tools">tools</span> <a href="#h7">Keep the blocks alive across tool calls</a></span></li>
+          <li><span class="toc-line"><span class="pill gotcha">gotcha</span> <a href="#h8">Keep a redacted block in the history</a></span></li>
+          <li><span class="toc-line"><span class="pill read">read</span> <a href="#h9">Know when to leave thinking off</a></span></li>
+          <li><span class="toc-line"><span class="pill think">think</span> <a href="#h10">Pair it with an eval. Prove the budget</a></span></li>
         </ol>
       </aside>
     </section>
@@ -960,26 +970,25 @@
       </div>
 
       <div class="demo-foot">
-        <span class="verdict-line" id="verdict"><b>2,000 tokens — a sensible default.</b> Room to work a multi-step problem without burning your budget. Start here, raise only if answers stay shallow.</span>
+        <span class="verdict-line" id="verdict"><b>2,000 tokens. A working default.</b> Enough for a multi-step problem. Start here, and raise the budget only if answers stay shallow.</span>
         <span class="hint">drag me ↑</span>
       </div>
     </div>
 
     <!-- MOVE 1 -->
-    <article class="hack" id="h1" style="margin-top:3rem;">
+    <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Flip the one switch &mdash; it's a single field on the request. <span class="pill setup">setup</span></h2>
+        <h2>Flip the one switch. One field on the request. <span class="pill setup">setup</span></h2>
         <p>
-          There's no new endpoint, no special model name, no SDK upgrade dance. You take the
-          <code>messages.create</code> call you already make and add one object: <code>thinking</code>.
-          Set its type to <code>enabled</code> and give it a <code>budget_tokens</code> ceiling. That's
-          the whole on-ramp. The model now reasons on a private scratchpad and hands you the work back
-          alongside the answer.
+          Take the <code>messages.create</code> call you already make and add one object,
+          <code>thinking</code>. Set <code>type</code> to <code>enabled</code> and give it a
+          <code>budget_tokens</code> ceiling. The model reasons on a scratchpad and returns that work
+          with the answer.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">basic.py &mdash; the entire diff is the thinking block</span></div>
+            <span class="label">basic.py, the whole diff is the thinking block</span></div>
 <pre><span class="key">import</span> anthropic
 client = anthropic.Anthropic()
 
@@ -997,9 +1006,9 @@ response = client.messages.create(
         </div>
         <div class="tryit">
           <span class="badge">try it</span>
-          <div>Run that classic missing-dollar riddle twice &mdash; once with the <code>thinking</code>
-          block, once without it. Cold, the model often parrots the trick's wrong framing. With a
-          scratchpad, it catches that you're <b>adding</b> the $2 when you should be subtracting it. Same
+          <div>Run the missing-dollar riddle twice, once with the <code>thinking</code>
+          block and once without it. Cold, the model often repeats the trick's wrong framing. With a
+          scratchpad, it catches that you are <b>adding</b> the $2 when you should subtract it. Same
           model, one field, a correct answer.</div>
         </div>
       </div>
@@ -1009,20 +1018,19 @@ response = client.messages.create(
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Read the new shape &mdash; the response is two blocks now, not one. <span class="pill read">read</span></h2>
+        <h2>Read the new shape. Thinking block, then text. <span class="pill read">read</span></h2>
         <p>
-          Before, <code>response.content</code> was basically one text block. Turn on thinking and it
-          becomes a <em>list</em>: a <code>thinking</code> block first, then the <code>text</code> block
-          with the actual answer. If your code grabbed <code>content[0].text</code> and called it a day,
-          it will now reach into the scratchpad by mistake. Loop the blocks and branch on
-          <code>block.type</code> &mdash; show the thinking in a collapsible drawer, render the text as
-          the reply.
+          With thinking off, <code>response.content</code> is one text block. Turn it on and
+          <code>content</code> is a list: a <code>thinking</code> block, then a <code>text</code> block
+          with the answer. Code that reads <code>content[0].text</code> now hits the scratchpad.
+          Loop the blocks and branch on <code>block.type</code>. Put the thinking in a collapsible
+          drawer. Render the text as the reply.
         </p>
         <div class="anat" aria-label="anatomy of a response with thinking">
           <div class="blk thinking">
             <div class="tag"><span class="dot"></span>block.type == "thinking"</div>
             <p><em>Let me reframe.</em> The guests paid $27 total. Of that, $25 is the room and $2 is
-            the bellboy. Adding the $2 to the $27 double-counts it &mdash; the right move is $27 − $2 = $25.
+            the bellboy. Adding the $2 to the $27 double-counts it. The right move is $27 − $2 = $25.
             There is no missing dollar; the question mis-groups the math.</p>
           </div>
           <div class="blk text">
@@ -1033,14 +1041,14 @@ response = client.messages.create(
         </div>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">render.py &mdash; branch on the block type</span></div>
+            <span class="label">render.py, branch on the block type</span></div>
 <pre><span class="key">for</span> block <span class="key">in</span> response.content:
     <span class="key">if</span> block.type == <span class="str">"thinking"</span>:
         show_drawer(block.thinking)   <span class="cmt"># the visible scratchpad</span>
     <span class="key">elif</span> block.type == <span class="str">"text"</span>:
         render_answer(block.text)     <span class="cmt"># the reply users see</span></pre>
         </div>
-        <p class="scribble">the thinking block carries a `signature` too — you'll need it in move 07.</p>
+        <p class="scribble">the thinking block carries a signature too. you need it in move 07.</p>
       </div>
     </article>
 
@@ -1048,17 +1056,16 @@ response = client.messages.create(
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Set a budget that fits the task &mdash; start at the floor, climb on purpose. <span class="pill budget">budget</span></h2>
+        <h2>Set a budget that fits the task. Start at the floor. <span class="pill budget">budget</span></h2>
         <p>
           <code>budget_tokens</code> is a ceiling on how much the model may think before it must answer.
-          The floor is <strong>1,024</strong>; ask for less and the API rejects it. The official advice is
-          the disciplined one: <em>start at the minimum and raise incrementally</em> until answers stop
-          improving. Don't open with 16k "to be safe" &mdash; you'll pay for reasoning the task never
-          needed. Match the dial to the job.
+          The floor is <strong>1,024</strong>. Ask for less and the API rejects it. Start at the minimum
+          and raise it until answers stop improving. A 16k budget on an easy task pays for reasoning
+          you did not need.
         </p>
         <div class="bank">
           <div class="set lo">
-            <h5><span class="dot"></span>lean budgets — 1k–2k</h5>
+            <h5><span class="dot"></span>lean budgets, 1k–2k</h5>
             <div class="chips">
               <span class="chip">logic checks</span>
               <span class="chip">classification</span>
@@ -1068,7 +1075,7 @@ response = client.messages.create(
             </div>
           </div>
           <div class="set hi">
-            <h5><span class="dot"></span>deep budgets — 8k–16k+</h5>
+            <h5><span class="dot"></span>deep budgets, 8k–16k+</h5>
             <div class="chips">
               <span class="chip">multi-step proofs</span>
               <span class="chip">debugging</span>
@@ -1080,9 +1087,9 @@ response = client.messages.create(
         </div>
         <div class="heads-up">
           <span class="badge">heads up</span>
-          <div><code>budget_tokens</code> must be <b>less than</b> <code>max_tokens</code> &mdash; thinking
-          and the answer share that ceiling. If you set a 16k budget under a 4k <code>max_tokens</code>,
-          the model has no room left to answer. Raise <code>max_tokens</code> above the budget, always.</div>
+          <div><code>budget_tokens</code> must be <b>less than</b> <code>max_tokens</code>. Thinking
+          and the answer share that ceiling. A 16k budget under a 4k <code>max_tokens</code> leaves
+          no room for the answer. Raise <code>max_tokens</code> above the budget.</div>
         </div>
       </div>
     </article>
@@ -1091,17 +1098,16 @@ response = client.messages.create(
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Watch it work &mdash; stream the thinking token by token. <span class="pill think">think</span></h2>
+        <h2>Watch it work. Stream the thinking token by token. <span class="pill think">think</span></h2>
         <p>
-          Deep thinking adds latency, and a frozen UI for ten seconds feels broken (that's the whole point
-          of Vol. 22). The fix is the same here: <strong>stream</strong>. With thinking on, the stream
-          emits the scratchpad first &mdash; <code>thinking_delta</code> events &mdash; then switches to
-          <code>text_delta</code> for the answer. Pipe the thinking into a live "thinking…" drawer so the
-          user watches the model reason instead of staring at a spinner.
+          Deep thinking adds latency. A frozen UI for ten seconds reads as broken, which is the point
+          of Vol. 22. Stream it. With thinking on, the stream emits <code>thinking_delta</code> events
+          first, then <code>text_delta</code> for the answer. Write the thinking into a live
+          "thinking…" drawer so the user sees the model reason.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">stream.py &mdash; route deltas by their event type</span></div>
+            <span class="label">stream.py, route deltas by event type</span></div>
 <pre><span class="key">with</span> client.messages.stream(
     model=<span class="str">"claude-sonnet-4-6"</span>, max_tokens=<span class="amb">4000</span>,
     thinking={<span class="str">"type"</span>: <span class="str">"enabled"</span>, <span class="str">"budget_tokens"</span>: <span class="amb">2000</span>},
@@ -1117,9 +1123,8 @@ response = client.messages.create(
         </div>
         <div class="tryit">
           <span class="badge">try it</span>
-          <div>Render the thinking drawer in a dimmer, smaller, monospace style and the answer in your
-          normal body type. The visual demotion reads exactly right: <b>"here's me working, here's my
-          answer."</b> Users trust the answer more <em>because</em> they saw the work.</div>
+          <div>Render the thinking drawer dimmer, smaller, and monospace. Render the answer in your
+          normal body type. The drawer is the work. The answer is the reply.</div>
         </div>
       </div>
     </article>
@@ -1128,17 +1133,16 @@ response = client.messages.create(
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Count the tokens &mdash; thinking is billed as output, and it adds up. <span class="pill budget">budget</span></h2>
+        <h2>Count the tokens. Thinking is billed as output. <span class="pill budget">budget</span></h2>
         <p>
-          Here's the part that surprises people: thinking tokens are <strong>output tokens</strong>. They
-          bill at the output rate, they count against your rate limits, and they sit inside the context
-          window right alongside the answer. A 16k thinking budget on every call is a real line item, not
-          a rounding error. Read <code>response.usage</code> after a few representative calls and you'll
-          see precisely what your reasoning costs.
+          Thinking tokens are <strong>output tokens</strong>. They bill at the output rate, count against
+          rate limits, and sit in the context window with the answer. A 16k thinking budget on every call
+          is a real line item. Read <code>response.usage</code> after a few representative calls and you
+          can see what the reasoning costs.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">usage.py &mdash; what the scratchpad actually cost</span></div>
+            <span class="label">usage.py, what the scratchpad cost</span></div>
 <pre>print(response.usage)
 <span class="out"># Usage(</span>
 <span class="out">#   input_tokens=84,</span>
@@ -1146,14 +1150,14 @@ response = client.messages.create(
 <span class="out"># )</span>
 
 <span class="cmt"># thinking lives *inside* output. budget it like you budget</span>
-<span class="cmt"># max_tokens — every call, multiplied by your traffic.</span></pre>
+<span class="cmt"># max_tokens. every call, multiplied by your traffic.</span></pre>
         </div>
         <div class="heads-up">
           <span class="badge">heads up</span>
-          <div>This is the through-line back to <a href="cost-and-latency-two-dials-2026-06-25.html">Vol. 25</a>:
-          extended thinking trades <b>tokens and latency for quality</b>. That's a great trade on a hard
-          problem and a terrible one on an easy lookup. Measure the trade per task type &mdash; don't leave
-          a fat budget on globally and call it a day.</div>
+          <div>Same trade as <a href="cost-and-latency-two-dials-2026-06-25.html">Vol. 25</a>.
+          Extended thinking spends <b>tokens and latency to buy quality</b>. That pays on a hard
+          problem and wastes money on an easy lookup. Measure it per task type. Do not leave a
+          large budget on for every call.</div>
         </div>
       </div>
     </article>
@@ -1162,24 +1166,21 @@ response = client.messages.create(
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Drop the knobs it can't use anymore &mdash; thinking changes the rules. <span class="pill gotcha">gotcha</span></h2>
+        <h2>Drop the knobs thinking can't use. <span class="pill gotcha">gotcha</span></h2>
         <p>
-          Turning thinking on quietly disables a few things you may be used to reaching for. You
-          <strong>can't</strong> set <code>temperature</code>, <code>top_p</code>, or <code>top_k</code>
-          while thinking is enabled, and you <strong>can't</strong> pre-fill the assistant's response.
-          The reasoning process needs its own sampling, so those levers go away. Leave them out and the
-          call is clean; leave them in and you'll get an error that reads like a mystery until you know
-          this rule.
+          With thinking on, you cannot set <code>temperature</code>, <code>top_p</code>, or
+          <code>top_k</code>, and you cannot pre-fill the assistant response. The model samples on its
+          own. Leave those fields out. Leave them in and the API returns an error.
         </p>
         <table class="ptable" aria-label="what works with thinking enabled">
           <thead>
             <tr><th>Lever</th><th>With thinking on?</th><th>Do this instead</th></tr>
           </thead>
           <tbody>
-            <tr><td class="trait">temperature</td><td class="no">not allowed</td><td>omit it — the model self-samples</td></tr>
+            <tr><td class="trait">temperature</td><td class="no">not allowed</td><td>omit it. the model samples on its own</td></tr>
             <tr><td class="trait">top_p / top_k</td><td class="no">not allowed</td><td>omit them</td></tr>
             <tr><td class="trait">response pre-fill</td><td class="no">not allowed</td><td>steer via the prompt, not a primer</td></tr>
-            <tr><td class="trait">budget &lt; 1,024</td><td class="no">rejected</td><td>1,024 is the floor — start there</td></tr>
+            <tr><td class="trait">budget &lt; 1,024</td><td class="no">rejected</td><td>1,024 is the floor. start there</td></tr>
             <tr><td class="trait">budget ≥ max_tokens</td><td class="no">no room to answer</td><td>raise max_tokens above the budget</td></tr>
           </tbody>
         </table>
@@ -1191,18 +1192,17 @@ response = client.messages.create(
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Keep the blocks alive across tool calls &mdash; pass them back untouched. <span class="pill tools">tools</span></h2>
+        <h2>Keep the blocks alive across tool calls. Pass them back untouched. <span class="pill tools">tools</span></h2>
         <p>
-          This is the move people get wrong when they wire thinking into an agent. When the model thinks,
-          then calls a tool, you run the tool and send the result back &mdash; and you <strong>must</strong>
-          send the original <code>thinking</code> block back with it, signature and all. That block is the
-          model's memory of <em>why</em> it reached for the tool. Strip it out and the model loses the
-          thread; pass it back verbatim and it picks up exactly where it left off. It won't emit a fresh
-          thinking block until the next non-<code>tool_result</code> turn.
+          When the model thinks and then calls a tool, you run the tool and send the result back. You
+          <strong>must</strong> also send the original <code>thinking</code> block back, signature and all.
+          That block is why it reached for the tool. Strip it out and the next turn loses the thread.
+          Pass it back verbatim and the model continues. It will not emit a fresh thinking block until
+          the next turn that is not a <code>tool_result</code>.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">agent_loop.py &mdash; thinking block rides along with the tool result</span></div>
+            <span class="label">agent_loop.py, the thinking block rides with the tool result</span></div>
 <pre><span class="cmt"># 1. model thinks, then asks for a tool. keep its WHOLE turn:</span>
 messages.append({<span class="str">"role"</span>: <span class="str">"assistant"</span>, <span class="str">"content"</span>: response.content})
 <span class="cmt">#   ^ response.content still holds the thinking block + signature</span>
@@ -1214,17 +1214,17 @@ messages.append({<span class="str">"role"</span>: <span class="str">"user"</span
     <span class="str">"content"</span>: run_tool(tool_use),
 }]})
 
-<span class="cmt"># 3. continue — the model resumes with its reasoning intact</span>
+<span class="cmt"># 3. continue. the model resumes with its reasoning intact</span>
 response = client.messages.create(model=MODEL, max_tokens=<span class="amb">4000</span>,
     thinking={<span class="str">"type"</span>: <span class="str">"enabled"</span>, <span class="str">"budget_tokens"</span>: <span class="amb">2000</span>},
     tools=tools, messages=messages)</pre>
         </div>
         <div class="heads-up">
           <span class="badge">heads up</span>
-          <div>Don't hand-edit or "clean up" the thinking block before sending it back. The
-          <code>signature</code> is how the API verifies the block is genuine and unaltered. Mutate the
-          text and you'll break the signature &mdash; pass the object through <b>exactly</b> as you got it.
-          Pairs cleanly with the agent loop in <a href="give-the-agent-hands-mcp-2026-06-19.html">Vol. 19</a>.</div>
+          <div>Do not edit the thinking block before you send it back. The
+          <code>signature</code> is how the API checks that the block is unaltered. Change the
+          text and the signature fails. Pass the object through <b>exactly</b> as you got it.
+          This pairs with the agent loop in <a href="give-the-agent-hands-mcp-2026-06-19.html">Vol. 19</a>.</div>
         </div>
       </div>
     </article>
@@ -1233,32 +1233,29 @@ response = client.messages.create(model=MODEL, max_tokens=<span class="amb">4000
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Don't panic at a redacted block &mdash; it's still load-bearing. <span class="pill gotcha">gotcha</span></h2>
+        <h2>Keep a redacted block. It still carries context. <span class="pill gotcha">gotcha</span></h2>
         <p>
-          Once in a while a thinking block comes back as <code>redacted_thinking</code> instead of plain
-          text &mdash; the internal reasoning got flagged by safety systems and returned encrypted. Your
-          instinct will be to drop it. <strong>Don't.</strong> Pass it back exactly like a normal thinking
-          block; the API decrypts it on its side so the model keeps its context. You just can't read that
-          one. Handle it by type, render a neutral placeholder, move on.
+          Sometimes a thinking block comes back as <code>redacted_thinking</code>. Safety systems flagged
+          the reasoning and returned it encrypted. Pass it back the same way as a normal thinking block.
+          The API decrypts it so the model keeps its context. You cannot read that one. Branch on the
+          type, show a placeholder, and keep the block in history.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">redacted.py &mdash; treat it as opaque, keep it in the history</span></div>
+            <span class="label">redacted.py, treat it as opaque and keep it in history</span></div>
 <pre><span class="key">for</span> block <span class="key">in</span> response.content:
     <span class="key">if</span> block.type == <span class="str">"thinking"</span>:
         drawer.write(block.thinking)
     <span class="key">elif</span> block.type == <span class="str">"redacted_thinking"</span>:
-        drawer.write(<span class="str">"[reasoning hidden — kept for context]"</span>)
+        drawer.write(<span class="str">"[reasoning hidden, kept for context]"</span>)
         <span class="cmt"># still append it to messages on the next turn!</span>
     <span class="key">elif</span> block.type == <span class="str">"text"</span>:
         render_answer(block.text)</pre>
         </div>
         <div class="tryit">
           <span class="badge">try it</span>
-          <div>You don't have to wait for one in the wild to test your handling. The docs ship a magic
-          trigger string that deterministically returns a redacted block &mdash; send it once, confirm your
-          UI shows the placeholder and your agent still threads the block through. <b>Test the rare path on
-          purpose</b> so it never surprises you in production.</div>
+          <div>The docs include a trigger string that returns a redacted block every time. Send it once.
+          Confirm the UI shows the placeholder and the agent still passes the block through.</div>
         </div>
       </div>
     </article>
@@ -1267,21 +1264,19 @@ response = client.messages.create(model=MODEL, max_tokens=<span class="amb">4000
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Know when NOT to think &mdash; the move every hype post skips. <span class="pill read">read</span></h2>
+        <h2>Know when to leave thinking off. <span class="pill read">read</span></h2>
         <p>
-          Extended thinking is a power tool, and power tools are wrong for most jobs. If the task is a
-          lookup, a format conversion, a short rewrite, or anything the model nails cold, thinking just
-          adds latency and cost for no quality gain. Reserve it for problems with <strong>real steps</strong>
-          &mdash; logic, math, debugging, planning, untangling constraints &mdash; where reasoning in the
-          open is what flips a wrong answer to a right one. The honest default is <em>off</em>, switched on
-          deliberately.
+          Leave it off for a lookup, a format conversion, a short rewrite, or anything the model gets
+          right on the first pass. Thinking only adds latency and cost there. Turn it on for
+          <strong>logic, math, debugging, planning, and constraint problems</strong>, where the scratchpad
+          changes a wrong answer into a right one. The default is off.
         </p>
         <table class="ptable" aria-label="when to use extended thinking">
           <thead>
             <tr><th>Task</th><th>Think?</th><th>Why</th></tr>
           </thead>
           <tbody>
-            <tr><td class="trait">"Capital of France?"</td><td class="no">no</td><td>known cold — pure waste</td></tr>
+            <tr><td class="trait">"Capital of France?"</td><td class="no">no</td><td>the model already knows it</td></tr>
             <tr><td class="trait">Reformat JSON → CSV</td><td class="no">no</td><td>mechanical, no reasoning</td></tr>
             <tr><td class="trait">Summarize a paragraph</td><td class="no">no</td><td>one-pass, low stakes</td></tr>
             <tr><td class="trait">Multi-step word problem</td><td class="yes">yes</td><td>steps are the whole game</td></tr>
@@ -1297,17 +1292,16 @@ response = client.messages.create(model=MODEL, max_tokens=<span class="amb">4000
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Pair it with an eval &mdash; prove the budget actually bought you accuracy. <span class="pill think">think</span></h2>
+        <h2>Pair it with an eval. Prove the budget bought accuracy. <span class="pill think">think</span></h2>
         <p>
-          Don't trust the vibe that "thinking makes it smarter." <em>Measure</em> it. Take the golden test
-          set from <a href="grade-it-before-they-do-evals-2026-06-24.html">Vol. 24</a> and run it three ways:
-          thinking off, a lean budget, a deep budget. Now you have a number, not a hunch &mdash; the exact
-          accuracy each setting buys and the exact tokens each one costs. Often a 2k budget captures most of
-          the win and a 16k budget barely moves the needle. The eval tells you where to stop paying.
+          Take the golden set from <a href="grade-it-before-they-do-evals-2026-06-24.html">Vol. 24</a> and
+          run it three ways: thinking off, a lean budget, and a deep budget. Record the accuracy and the
+          output tokens for each. A 2k budget often captures most of the gain. A 16k budget often barely
+          moves the score. Stop paying where the curve flattens.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">sweep.py &mdash; grade accuracy against budget, pick the knee</span></div>
+            <span class="label">sweep.py, grade accuracy against budget and pick the knee</span></div>
 <pre><span class="key">for</span> budget <span class="key">in</span> [<span class="amb">None</span>, <span class="amb">2000</span>, <span class="amb">8000</span>, <span class="amb">16000</span>]:
     cfg = {} <span class="key">if</span> budget <span class="key">is</span> <span class="amb">None</span> \
           <span class="key">else</span> {<span class="str">"type"</span>: <span class="str">"enabled"</span>, <span class="str">"budget_tokens"</span>: budget}
@@ -1321,9 +1315,8 @@ response = client.messages.create(model=MODEL, max_tokens=<span class="amb">4000
         </div>
         <div class="tryit">
           <span class="badge">try it</span>
-          <div>Plot accuracy vs. budget and look for the <b>knee</b> &mdash; the point where the curve flattens.
-          That's your production setting: the smallest budget that captures the accuracy. Re-run the sweep
-          whenever the task changes. <b>The eval, not the hype, picks your number.</b></div>
+          <div>Plot accuracy against budget. The <b>knee</b> is where the curve flattens.
+          Ship the smallest budget that holds the accuracy. Re-run the sweep when the task changes.</div>
         </div>
       </div>
     </article>
@@ -1345,15 +1338,14 @@ response = client.messages.create(model=MODEL, max_tokens=<span class="amb">4000
             <div class="answer">
               <div class="al">answer</div>
               <div class="av">Nothing's missing.</div>
-              <div class="as">The $27 already includes the bellboy's $2 — the riddle wrongly adds it again instead of subtracting.</div>
+              <div class="as">The $27 already includes the bellboy's $2. The riddle adds it again instead of subtracting.</div>
             </div>
           </div>
         </div>
       </div>
       <div class="phone-cap">
-        <p>The pattern that ships everywhere: a <strong>collapsible thinking drawer</strong> above the
-        answer. Dimmed, monospace, auto-collapsing once the reply lands &mdash; the work is there if you
-        want it, out of the way if you don't.</p>
+        <p>Ship a <strong>collapsible thinking drawer</strong> above the
+        answer. Dim it, set it in monospace, and collapse it once the reply lands.</p>
         <p class="scribble">stream into the drawer, then collapse it when the text block starts.</p>
       </div>
     </div>
@@ -1376,7 +1368,7 @@ response = client.messages.create(model=MODEL, max_tokens=<span class="amb">4000
           <ul>
             <li><code>thinking</code><span>the scratchpad block</span></li>
             <li><code>text</code><span>the actual answer</span></li>
-            <li><code>signature</code><span>keep it — verifies the block</span></li>
+            <li><code>signature</code><span>keep it. it verifies the block</span></li>
             <li><code>usage</code><span>thinking bills as output</span></li>
           </ul>
         </div>
@@ -1392,8 +1384,8 @@ response = client.messages.create(model=MODEL, max_tokens=<span class="amb">4000
         <div class="cheat-col">
           <h4>Decide</h4>
           <ul>
-            <li><code>lookup</code><span>off — it's waste</span></li>
-            <li><code>multi-step</code><span>on — it's the win</span></li>
+            <li><code>lookup</code><span>off. thinking is waste</span></li>
+            <li><code>multi-step</code><span>on. thinking pays</span></li>
             <li><code>redacted</code><span>keep &amp; pass back</span></li>
             <li><code>eval-sweep</code><span>find the budget knee</span></li>
           </ul>
@@ -1450,19 +1442,19 @@ response = client.messages.create(model=MODEL, max_tokens=<span class="amb">4000
         if (b <= 1536) {
           depth.textContent = 'shallow';
           good.textContent = 'quick logic / gating';
-          msg = '<b>' + fmt(b) + ' tokens — the floor.</b> Enough for a short logical check or a classify-with-reason. Below 1,024 the API rejects it; this is as lean as it gets.';
+          msg = '<b>' + fmt(b) + ' tokens. The floor.</b> Enough for a short logic check or a classify-with-reason. Below 1,024 the API rejects the call.';
         } else if (b <= 4000) {
           depth.textContent = 'moderate';
           good.textContent = 'multi-step logic';
-          msg = '<b>' + fmt(b) + ' tokens — a sensible default.</b> Room to work a multi-step problem without burning your budget. Start here, raise only if answers stay shallow.';
+          msg = '<b>' + fmt(b) + ' tokens. A working default.</b> Enough for a multi-step problem. Start here, and raise the budget only if answers stay shallow.';
         } else if (b <= 9000) {
           depth.textContent = 'deep';
           good.textContent = 'debugging / planning';
-          msg = '<b>' + fmt(b) + ' tokens — going deep.</b> Good for debugging, planning, or untangling constraints. Watch the cost line — you\'re paying real output tokens for this.';
+          msg = '<b>' + fmt(b) + ' tokens. Deep.</b> Use it for debugging, planning, or constraints. You are paying output tokens for this.';
         } else {
           depth.textContent = 'very deep';
           good.textContent = 'hard proofs only';
-          msg = '<b>' + fmt(b) + ' tokens — the heavy end.</b> Reserve for genuinely hard reasoning. Run the eval sweep (Move 10) first — most tasks hit their knee long before here.';
+          msg = '<b>' + fmt(b) + ' tokens. The heavy end.</b> Save it for hard reasoning. Run the eval sweep in move 10 first. Most tasks flatten before this.';
         }
         verdict.innerHTML = msg;
       }

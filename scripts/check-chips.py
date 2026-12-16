@@ -39,6 +39,9 @@ DONE = {
     "2026-06/show-the-model-a-picture-multimodal-2026-06-28.html": (
         "margin", "accent", "sage", "violet",
     ),
+    "2026-06/show-your-work-extended-thinking-2026-06-27.html": (
+        "margin", "accent", "sage", "violet",
+    ),
     "2026-06/the-90-percent-off-dial-prompt-caching-2026-06-29.html": (
         "margin", "accent", "sage", "amber",
     ),
@@ -48,7 +51,6 @@ DONE = {
 }
 
 LEGACY = (
-    "2026-06/show-your-work-extended-thinking-2026-06-27.html",
     "2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html",
     "2026-07/the-answer-you-never-see-observability-2026-07-06.html",
     "2026-07/the-first-weird-input-prompt-injection-2026-07-05.html",
