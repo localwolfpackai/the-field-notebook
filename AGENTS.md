@@ -46,6 +46,9 @@ Labels let Lupo scan the pull request list and see what each one is, who made it
 - `documentation`: notes for people and agents changed, like this file.
 - `dependencies`: the tools the checks run on got updated.
 
+**Only the agent that merges adds this one:**
+- `merged-by-claude`: an agent merged the pull request under the 24-hour rule, not Lupo by hand. The merge still shows Lupo's account, because the agent merges as him. Never add it to a pull request you did not merge, and never take it off one.
+
 **Also available:** `bug` for something broken on the live site, and `repo-hygiene` for branch and repo cleanup.
 
 Use only these. If none fits, say so in the description instead of making a new label.
