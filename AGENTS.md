@@ -62,7 +62,7 @@ Use only these. If none fits, say so in the description instead of making a new 
 - Plain HTML and CSS, one self-contained file per page. Fonts come from Google Fonts. Nothing else loads from outside.
 - No `package.json` and no npm on purpose (see section 1). Do not add one to get a `check` script; `scripts/check.sh` is the check script.
 - Checks: Python 3 scripts in `scripts/`, run by GitHub Actions in `.github/workflows/`. Links are checked by lychee in GitHub only.
-- Deploys: GitHub Pages serves `main` at https://localwolfpackai.github.io/the-field-notebook/. Merging to `main` publishes. Agents never merge.
+- Deploys: GitHub Pages serves `main` at https://localwolfpackai.github.io/the-field-notebook/. Merging to `main` publishes. Only Lupo merges, or the agent he runs under the 24-hour rule (section 7). Any other agent never merges.
 
 ## 10. Where things live
 - `index.html`: the landing page and catalog.
