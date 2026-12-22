@@ -69,6 +69,7 @@ Use only these. If none fits, say so in the description instead of making a new 
 - `2026-05/`, `2026-06/`, `2026-07/`: the 34 guides, one HTML file each, named `kebab-slug-YYYY-MM-DD.html`.
 - `drafts/`: unpublished guides. Not linked from the index.
 - `ship-*/`: launch kits (social card, launch cards, notes).
+- `readme/`: the pictures in `README.md`. They are real screenshots of the demos, so retake them when a demo's look changes. `cover.html` is the source for `cover.webp` and `social-preview.png`.
 - `smart-project-analysis/`: the health dashboard and its notes.
 - `scripts/`: the checks, `check.sh` to run them all, and `branch-cleanup.sh` (section 6).
 - `.github/workflows/`: one workflow per check, plus `labels.yml`. `.github/labeler.yml` maps branches and files to labels.
