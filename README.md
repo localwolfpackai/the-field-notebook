@@ -89,7 +89,8 @@ Agents drift. Left alone they invent new colors and cram sentences into tiny lab
 
 ## Build log
 
-- **Dec 22, 2026.** This README, with real screenshots. The old one never mentioned the demos.
+- **Dec 23, 2026.** The gradient headers came off the index and 14 guides. A cost chart that had never shown its bars got fixed.
+- **Dec 22.** This README, with real screenshots. The old one never mentioned the demos.
 - **Dec 11 to 22.** Six guides moved off one-off brand colors and onto the notebook palette.
 - **Dec 15.** One command now runs every check.
 - **Nov 12.** A single check covers the label colors on every guide, so a new page can't bring the old ones back.
@@ -97,7 +98,7 @@ Agents drift. Left alone they invent new colors and cram sentences into tiny lab
 - **Oct 4 to 8.** Jules audited the design. Cursor fixed the spacing and the missing keyboard focus.
 - **Jul 25.** All 34 guides went public.
 
-**Still messy:** a few guides still wear the old label colors, and 13 have gradients that need to go.
+**Still messy:** a few guides still wear the old label colors, and most still lean on em dashes.
 
 ## Run it yourself
 
