@@ -76,6 +76,7 @@ Other rhythm that stays:
 - **Borders:** Paper cards use `1px solid var(--line)`. Entry cards use `var(--line-strong)`; a hovered card uses `var(--line-hot)`. Do not paste the raw `oklch()` value again, and do not swap in a hex color.
 - **Shadows:** Cards use deep, soft, colorful shadows (e.g., `0 12px 28px -20px oklch(0.40 0.06 80 / 0.4)` on `.toc`).
 - **Texture:** The `.page` background implements CSS gradients to simulate ruled notebook lines.
+- **Flat surfaces:** Cards, card headers, and demo panels use `var(--paper)` or `var(--paper-alt)`. No gradient band across the top of a card and no pastel blobs behind it. Color goes on the thing it explains: a chip, a button, a label. The ruled page lines and the highlighter behind a title stay.
 
 ## 5. Specific Components
 - **`.toc` (Table of Contents):** Styled like an attached sticky note, complete with a pseudo-element "tape" (`.toc::before`) and a slight rotation (`transform: rotate(-0.4deg)`). The list inside breathes at `0.6rem`.
