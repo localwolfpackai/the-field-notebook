@@ -521,6 +521,7 @@
     /* the fake "screenshot" the model is looking at */
     .shot {
       position: relative;
+      align-self: start;
       margin: 1rem;
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -533,10 +534,9 @@
     }
     .shot .ui-hero {
       height: 4.4rem;
-      background: linear-gradient(135deg, var(--violet) 0%, var(--accent) 120%);
       display: flex; align-items: center; padding: 0 1rem;
     }
-    .shot .ui-hero b { color: oklch(0.99 0 0); font-family: 'Geist', serif; font-size: 1.1rem; }
+    .shot .ui-hero b { color: var(--ink-mute); font-family: 'Geist', serif; font-size: 1.1rem; }
     .shot .ui-body { padding: 0.85rem 1rem 1.1rem; display: grid; gap: 0.6rem; }
     .shot .ui-line { height: 0.6rem; border-radius: 4px; background: var(--paper-deep); }
     .shot .ui-line.s { width: 60%; }
@@ -580,7 +580,7 @@
       align-items: start;
       background: var(--paper); border: 1px solid oklch(0.9 0.015 80);
       border-radius: var(--radius-sm); padding: 0.55rem 0.7rem;
-      font-size: 0.84rem; cursor: pointer;
+      font-size: 0.84rem; text-align: left; cursor: pointer;
       transition: border-color 0.2s, transform 0.15s var(--ease-paper);
     }
     .finding:hover, .finding.on { border-color: var(--eye); transform: translateX(2px); }
@@ -590,6 +590,7 @@
     .finding .sev.hi  { background: var(--margin); }
     .finding .sev.med { background: var(--amber); }
     .finding .sev.lo  { background: var(--sage); }
+    .finding .ft, .finding .fd, .finding .reg { display: block; }
     .finding .ft { font-weight: 600; color: var(--ink); }
     .finding .fd { color: var(--ink-soft); font-size: 0.8rem; margin-top: 0.1rem; }
     .finding .reg {
@@ -727,8 +728,9 @@
       z-index: 3;
     }
     .phone .s-head {
-      background: linear-gradient(140deg, var(--eye) 0%, var(--accent) 130%);
-      padding: 1.9rem 1.1rem 1rem; color: oklch(0.99 0 0);
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 1.9rem 1.1rem 1rem; color: var(--ink);
     }
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.05rem; line-height: 1.15; }
     .phone .s-head .k { font-family: 'Geist Mono', monospace; font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; }
@@ -751,13 +753,13 @@
     .phone .snap .thumb {
       height: 4.4rem; margin: 0 0.5rem 0.5rem;
       border-radius: 6px; overflow: hidden;
-      background: linear-gradient(135deg, var(--violet) 0%, var(--accent) 120%);
+      background: var(--paper-deep);
       position: relative;
     }
     .phone .snap .thumb .mini-box {
       position: absolute; top: 1.2rem; left: 0.7rem;
       width: 3.4rem; height: 1.3rem; border-radius: 4px;
-      border: 1.5px solid oklch(0.99 0 0); background: oklch(0.99 0 0 / 0.16);
+      border: 1.5px solid var(--eye);
     }
     /* findings list under the snap */
     .phone .res { display: grid; gap: 0.4rem; }
@@ -980,20 +982,20 @@
             <div class="ui-line"></div>
             <div class="ui-btn">Sign up</div>
           </div>
-          <div class="bbox" id="bbox" data-l="finding" style="left:62%;top:6%;width:34%;height:30%;"></div>
+          <div class="bbox" id="bbox" data-l="finding" style="left:2%;top:11%;width:76%;height:14%;"></div>
         </div>
 
         <div class="findings">
           <div class="fh">model output · findings[]</div>
-          <button class="finding on" data-x="62" data-y="6" data-w="34" data-h="30" data-l="contrast">
+          <button class="finding on" data-x="2" data-y="11" data-w="76" data-h="14" data-l="contrast">
             <span class="sev hi"></span>
-            <span><span class="ft">Hero text contrast is low</span><span class="fd">white on the violet→blue gradient dips below 4.5:1 on the right.</span><span class="reg">region · hero / right</span></span>
+            <span><span class="ft">Hero text contrast is low</span><span class="fd">pale gray on cream sits below 4.5:1.</span><span class="reg">region · hero / headline</span></span>
           </button>
-          <button class="finding" data-x="6" data-y="74" data-w="40" data-h="16" data-l="cta label">
+          <button class="finding" data-x="2" data-y="69" data-w="44" data-h="20" data-l="cta label">
             <span class="sev med"></span>
             <span><span class="ft">CTA label is generic</span><span class="fd">"Sign up" repeats the hero's "get started free" — pick one verb.</span><span class="reg">region · primary button</span></span>
           </button>
-          <button class="finding" data-x="6" data-y="40" data-w="88" data-h="26" data-l="rhythm">
+          <button class="finding" data-x="2" data-y="38" data-w="96" data-h="28" data-l="rhythm">
             <span class="sev lo"></span>
             <span><span class="ft">Body rhythm is even but flat</span><span class="fd">three equal lines read as filler — vary length or add hierarchy.</span><span class="reg">region · body copy</span></span>
           </button>
@@ -1102,7 +1104,7 @@ response = client.messages.create(
             <span class="str">"type"</span>: <span class="str">"object"</span>, <span class="str">"properties"</span>: {
                 <span class="str">"title"</span>:    {<span class="str">"type"</span>: <span class="str">"string"</span>},
                 <span class="str">"severity"</span>: {<span class="str">"enum"</span>: [<span class="str">"high"</span>,<span class="str">"med"</span>,<span class="str">"low"</span>]},
-                <span class="str">"region"</span>:   {<span class="str">"type"</span>: <span class="str">"string"</span>},   <span class="cmt"># "hero / right"</span>
+                <span class="str">"region"</span>:   {<span class="str">"type"</span>: <span class="str">"string"</span>},   <span class="cmt"># "hero / headline"</span>
                 <span class="str">"fix"</span>:      {<span class="str">"type"</span>: <span class="str">"string"</span>},
             }, <span class="str">"required"</span>: [<span class="str">"title"</span>,<span class="str">"severity"</span>,<span class="str">"fix"</span>]},
         }},
@@ -1367,7 +1369,7 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
               <div class="thumb"><span class="mini-box"></span></div>
             </div>
             <div class="res">
-              <div class="rrow"><span class="d"></span><span class="rt"><b>Hero contrast low</b> — white text on gradient dips below AA.</span></div>
+              <div class="rrow"><span class="d"></span><span class="rt"><b>Hero contrast low</b>. Gray text on cream dips below AA.</span></div>
               <div class="rrow"><span class="d"></span><span class="rt"><b>CTA label generic</b> — "Sign up" echoes the hero.</span></div>
               <div class="rrow"><span class="d"></span><span class="rt"><b>Body flat</b> — three equal lines, add hierarchy.</span></div>
             </div>

@@ -542,8 +542,8 @@
     }
     .render .r-head {
       padding: var(--rpad, 1.4rem) var(--rpadx, 1.5rem) calc(var(--rpad, 1.4rem) * 0.7);
-      background: var(--rhead, linear-gradient(135deg, var(--claude) 0%, var(--amber) 120%));
-      color: oklch(0.99 0 0);
+      border-bottom: 1px solid var(--line);
+      color: var(--rink, var(--claude-ink));
       transition: padding 0.4s var(--ease-paper);
     }
     .render .r-head .k {
@@ -717,8 +717,9 @@
 
     /* Claude phone — warm, roomy, editorial */
     .phone.cl .s-head {
-      background: linear-gradient(140deg, var(--claude) 0%, var(--amber) 130%);
-      padding: 1.9rem 1.2rem 1.1rem; color: oklch(0.99 0 0);
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 1.9rem 1.2rem 1.1rem; color: var(--claude-ink);
     }
     .phone.cl .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.15rem; line-height: 1.15; }
     .phone.cl .s-head .k { font-family: 'Geist Mono', monospace; font-size: 0.52rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; }
@@ -730,8 +731,9 @@
 
     /* Gemini phone — dense, gridded, data-first */
     .phone.ge .s-head {
-      background: linear-gradient(140deg, var(--gem) 0%, var(--accent) 130%);
-      padding: 1.5rem 0.85rem 0.7rem; color: oklch(0.99 0 0);
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 1.5rem 0.85rem 0.7rem; color: var(--gem-ink);
     }
     .phone.ge .s-head .t { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem; }
     .phone.ge .s-head .k { font-family: 'Geist Mono', monospace; font-size: 0.5rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
@@ -1425,10 +1427,7 @@ stat tiles with ▲/▼ changes, monospace numbers (Gemini's instinct).
         // Identity flips past the midpoint.
         var dense = t > 0.5;
         render.style.setProperty("--rfont", dense ? "'Inter'" : "'Geist'");
-        render.style.setProperty("--rhead",
-          dense
-            ? "linear-gradient(140deg, var(--gem) 0%, var(--accent) 130%)"
-            : "linear-gradient(135deg, var(--claude) 0%, var(--amber) 120%)");
+        render.style.setProperty("--rink", dense ? "var(--gem-ink)" : "var(--claude-ink)");
         render.style.setProperty("--rc", dense ? "oklch(0.86 0.03 264)" : "oklch(0.88 0.02 80)");
 
         kEl.textContent = dense ? "coffee_co · dashboard" : "coffee co · monthly";

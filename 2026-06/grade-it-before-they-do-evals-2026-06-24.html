@@ -683,12 +683,10 @@
       z-index: 3;
     }
     .phone .s-head {
-      background:
-        radial-gradient(120% 140% at 0% 0%, var(--accent-wash), transparent 60%),
-        linear-gradient(135deg, var(--violet) 0%, var(--accent) 100%);
-      height: 108px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
       padding: 1.6rem 1rem 0.7rem;
-      color: oklch(0.99 0 0);
+      color: var(--ink);
     }
     .phone .s-head .k {
       font-family: 'Geist Mono', monospace; font-size: 0.58rem;
@@ -697,9 +695,9 @@
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.1rem; margin-top: 0.15rem; }
     .phone .s-head .meter {
       margin-top: 0.6rem; height: 7px; border-radius: 999px;
-      background: oklch(1 0 0 / 0.25); overflow: hidden;
+      background: var(--paper-deep); overflow: hidden;
     }
-    .phone .s-head .meter i { display: block; height: 100%; width: 86%; background: oklch(0.92 0.12 150); border-radius: 999px; }
+    .phone .s-head .meter i { display: block; height: 100%; width: 86%; background: var(--sage); border-radius: 999px; }
     .phone .s-list { padding: 0.7rem 0.8rem; display: grid; gap: 0.5rem; }
     .phone .s-row {
       display: grid; grid-template-columns: 22px 1fr auto; gap: 0.5rem; align-items: center;
