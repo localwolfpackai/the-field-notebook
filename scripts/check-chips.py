@@ -48,10 +48,12 @@ DONE = {
     "2026-06/ship-the-tokens-first-design-systems-2026-06-30.html": (
         "margin", "accent", "sage", "amber",
     ),
+    "2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html": (
+        "margin", "accent", "sage", "amber",
+    ),
 }
 
 LEGACY = (
-    "2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html",
     "2026-07/the-answer-you-never-see-observability-2026-07-06.html",
     "2026-07/the-first-weird-input-prompt-injection-2026-07-05.html",
     "2026-07/the-prompt-is-the-product-version-your-prompt-2026-07-07.html",

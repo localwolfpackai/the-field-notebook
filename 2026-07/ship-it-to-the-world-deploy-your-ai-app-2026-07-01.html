@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ship It to the World — Ten Moves From a localhost AI App to a Live One That Won't Bankrupt You · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: your AI app works on localhost — now put it on the internet without leaking your API key, without a stranger running up a $900 bill, and without it falling over on the first real user. Ten moves: move the key server-side, add a rate limit, cap the spend, set a timeout, and deploy in one command." />
-  <meta property="og:title" content="Ship It to the World — Deploy Your AI App Without Getting Wrecked" />
-  <meta property="og:description" content="Everything so far builds. This one ships. Move the key off the browser, rate-limit the endpoint, cap the daily spend, add a timeout, deploy in one command. Ten moves and a live 'deploy readiness' gate you can flip green." />
+  <title>Ship It to the World. Ten moves from a localhost AI app to a live one that will not bankrupt you · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Field guide: your AI app works on localhost. Put it on the internet without leaking the API key, without a stranger running up a $900 bill, and without it falling over on the first real user. Ten moves: move the key server-side, add a rate limit, cap the spend, set a timeout, and deploy in one command." />
+  <meta property="og:title" content="Ship It to the World. Deploy your AI app without getting wrecked" />
+  <meta property="og:description" content="Everything so far builds. This one ships. Move the key off the browser, rate-limit the endpoint, cap the daily spend, add a timeout, deploy in one command. Ten moves and a live deploy readiness gate you can flip green." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,6 +16,7 @@
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
+      --line:       oklch(0.86 0.03 80);
       --paper:      oklch(0.985 0.012 85);
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
@@ -41,7 +42,7 @@
       --code-violet:oklch(0.78 0.12 300);
       --code-red:   oklch(0.72 0.16 25);
 
-      /* feature identity — live green (shipped) vs danger red (exposed) */
+      /* feature identity: live green (shipped) vs danger red (exposed) */
       --live:       oklch(0.58 0.13 150);
       --live-wash:  oklch(0.93 0.06 150);
       --live-ink:   oklch(0.38 0.11 150);
@@ -242,7 +243,10 @@
       align-items: start;
       margin-bottom: 3rem;
     }
-    @media (max-width: 760px) { section.intro { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) {
+      section.intro { grid-template-columns: minmax(0, 1fr); }
+      body { background-attachment: scroll; }
+    }
     .intro p { max-width: var(--measure); }
     .intro p + p { margin-top: 0.9rem; }
     .intro .lede::first-letter {
@@ -258,7 +262,7 @@
     /* TOC card */
     .toc {
       background: var(--paper-alt);
-      border: 1px solid oklch(0.86 0.03 80);
+      border: 1px solid var(--line);
       border-radius: var(--radius-md);
       padding: 1.25rem 1.4rem;
       position: relative;
@@ -304,6 +308,7 @@
       color: var(--margin);
       letter-spacing: 0.04em;
     }
+    .toc li .toc-line { min-width: 0; }
     .toc a {
       color: var(--ink);
       text-decoration: none;
@@ -319,6 +324,7 @@
       margin: 0 0 3rem;
       scroll-margin-top: 2rem;
     }
+    .demo + .hack { margin-top: 3rem; }
     @media (max-width: 640px) { .hack { grid-template-columns: minmax(0, 1fr); } }
 
     .hack .nbr {
@@ -377,7 +383,7 @@
     .term .bar {
       background: oklch(0.30 0.012 60);
       padding: 0.5rem 0.9rem;
-      display: flex; gap: 0.45rem; align-items: center;
+      display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap;
       border-bottom: 1px solid oklch(0.18 0.01 60);
     }
     .term .bar .d {
@@ -393,6 +399,8 @@
       font-family: 'Geist Mono', monospace;
       font-size: 0.74rem;
       letter-spacing: 0.04em;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .term pre {
       margin: 0;
@@ -415,7 +423,7 @@
     /* Try-it sidecards */
     .tryit {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
       background: var(--sage-wash);
@@ -437,7 +445,7 @@
 
     .heads-up {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
       background: var(--margin-soft);
@@ -476,7 +484,7 @@
     /* ── Live "deploy readiness" demo ─────────────────── */
     .demo {
       background: var(--paper-alt);
-      border: 1px solid oklch(0.86 0.03 80);
+      border: 1px solid var(--line);
       border-radius: var(--radius-md);
       padding: 0;
       overflow: hidden;
@@ -510,10 +518,10 @@
 
     .studio {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 0;
     }
-    @media (max-width: 700px) { .studio { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .studio { grid-template-columns: minmax(0, 1fr); } }
 
     /* the guard toggles (left) */
     .guards {
@@ -524,7 +532,7 @@
       border-right: 1px dashed oklch(0.86 0.03 80);
       padding-right: 1rem;
     }
-    @media (max-width: 700px) { .guards { border-right: none; border-bottom: 1px dashed oklch(0.86 0.03 80); padding-right: 0; padding-bottom: 1rem; } }
+    @media (max-width: 760px) { .guards { border-right: none; border-bottom: 1px dashed var(--line); padding-right: 0; padding-bottom: 1rem; } }
     .guard-row {
       display: flex; align-items: center; gap: 0.7rem;
       background: var(--paper);
@@ -675,11 +683,12 @@
     .anat .blk em { color: var(--ink); font-style: normal; font-weight: 600; }
 
     /* ── Decision / when-to-use table ─────────────────────── */
+    .table-wrap { overflow-x: auto; min-width: 0; }
     .ptable {
       width: 100%; border-collapse: collapse;
       font-size: 0.84rem;
       background: var(--paper);
-      border: 1px solid oklch(0.88 0.02 80);
+      border: 1px solid var(--line);
       border-radius: var(--radius-sm);
       overflow: hidden;
     }
@@ -701,12 +710,12 @@
     /* ── Mobile mock (a shipped status page on a phone) ────────── */
     .phone-wrap {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 1.4rem;
       align-items: center;
       margin: 1.1rem 0;
     }
-    @media (max-width: 560px) { .phone-wrap { grid-template-columns: 1fr; justify-items: center; } .phone-wrap .phone-cap { justify-self: start; } }
+    @media (max-width: 760px) { .phone-wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; } .phone-wrap .phone-cap { justify-self: start; } }
     .phone {
       width: 200px;
       background: oklch(0.16 0.01 60);
@@ -753,14 +762,14 @@
       margin-bottom: 0.1rem;
     }
 
-    .phone-cap { max-width: 42ch; }
+    .phone-cap { max-width: 42ch; min-width: 0; }
     .phone-cap p { font-size: 0.95rem; }
     .phone-cap .scribble { margin-top: 0.6rem; }
 
     /* ── Cheat sheet ─────────────────────── */
     section.cheat {
       background: var(--paper-alt);
-      border: 1px solid oklch(0.86 0.03 80);
+      border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       padding: clamp(1.25rem, 3vw, 2rem);
       margin: 1rem 0 3rem;
@@ -781,7 +790,7 @@
     }
     .cheat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); justify-content: start;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); justify-content: start;
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
@@ -837,12 +846,17 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-      .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
     .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt, oklch(0.96 0.018 85)); border: 1px solid oklch(0.86 0.03 80);
-      border-left: 3px solid var(--pill-c, oklch(0.55 0.02 80)); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft, #5a544a); white-space: nowrap; }
-    .sbadge b { color: var(--ink, #2a261f); font-weight: 600; }
+      background: var(--paper-alt); border: 1px solid var(--line);
+      border-left: 3px solid var(--ink-mute); border-radius: 5px;
+      padding: 0.22em 0.55em; color: var(--ink-soft); }
+    .sbadge b { color: var(--ink); font-weight: 600; }
+    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
+    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
+    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
+    .sbadge.amber { border-left-color: var(--amber); background: var(--amber-wash); }
       .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
       font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
       text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
@@ -869,15 +883,14 @@
         <a class="home" href="../index.html">← all entries</a>
       </div>
 
-      <h1>Ship it to the <span class="accent">world</span> &mdash; put your AI app on the internet without leaking the key or waking up to a $900 bill.</h1>
+      <h1>Ship it to the <span class="accent">world</span>. Put your AI app on the internet without leaking the key or waking up to a $900 bill.</h1>
 
       <p class="deck">
         Everything in this notebook so far <em>builds</em>. This one <em>ships</em>. Your app runs on
-        <code>localhost</code> &mdash; great. The moment it&rsquo;s public, three things can go wrong: your API key
-        is sitting in the browser for anyone to steal, a bored stranger loops your endpoint and runs up a bill, and
-        the first real spike falls over. Ten moves to close all three &mdash; move the key server-side, rate-limit
-        the door, cap the spend, add a timeout, and deploy in one command. Flip the guards below and watch the
-        deploy gate go green.
+        <code>localhost</code>. Once it is public, three things can go wrong: the API key sits in the browser,
+        a stranger loops the endpoint and runs up a bill, and the first real spike falls over. Ten moves close
+        all three. Move the key server-side, rate-limit the door, cap the spend, add a timeout, and deploy in
+        one command. Flip the guards below and watch the deploy gate go green.
       </p>
 
       <div class="byline">
@@ -886,11 +899,12 @@
       </div>
 
       <div class="badges" aria-label="stack badges">
-        <span class="sbadge" style="--pill-c:#000000"><b>Vercel</b> deploy</span>
-        <span class="sbadge" style="--pill-c:#D97757"><b>Claude</b> API</span>
-        <span class="sbadge" style="--pill-c:#2EA043"><b>key</b> server side</span>
-        <span class="sbadge" style="--pill-c:#DB6D28"><b>spend</b> capped</span>
+        <span class="sbadge margin"><b>Vercel</b></span>
+        <span class="sbadge accent"><b>Claude</b></span>
+        <span class="sbadge sage"><b>key</b></span>
+        <span class="sbadge amber"><b>spend</b></span>
       </div>
+      <p class="chip-note">Vercel deploy. Claude API. The key stays server side. Daily spend is capped.</p>
 
       <div class="meta-row">
         <span><b>Read</b> · ~11 min</span>
@@ -903,39 +917,37 @@
     <section class="intro">
       <div>
         <p class="lede">
-          There&rsquo;s a specific kind of quiet panic that hits the first time you paste your working AI app onto a
-          real URL and text it to a friend. It works &mdash; and then you realize you have <em>no idea</em> what
+          There is a specific kind of quiet panic that hits the first time you paste your working AI app onto a
+          real URL and text it to a friend. It works, and then you realize you have <em>no idea</em> what
           happens next. Is the key exposed? Can they spam it? What stops the bill? For most people the honest
-          answer is &ldquo;nothing,&rdquo; and they find out the expensive way.
+          answer is nothing, and they find out the expensive way.
         </p>
         <p>
-          Here&rsquo;s the reframe that makes this easy: <strong>going live is not a bigger version of running
-          locally &mdash; it&rsquo;s a different job.</strong> Locally, you are the only user and you trust yourself.
-          Publicly, every request is from a stranger, and a few of those strangers are bots. The whole job of
-          shipping is putting a small number of <em>guards</em> between those strangers and your wallet. It&rsquo;s
-          not glamorous plumbing. It&rsquo;s four boring guards, and every one of them is a two-minute change.
+          Going live is a different job from running locally. Locally, you are the only user and you trust yourself.
+          Publicly, every request is from a stranger, and a few of those strangers are bots. Shipping means putting
+          a small number of <em>guards</em> between those strangers and your wallet. Four boring guards, and every
+          one of them is a two-minute change.
         </p>
         <p>
-          Ten moves below, in the order you&rsquo;d actually do them: move the key off the browser, wrap it in a
+          Ten moves below, in the order you would actually do them: move the key off the browser, wrap it in a
           serverless route, rate-limit the door, cap the daily spend, add a timeout, deploy in one command, then
-          watch it. None of it requires being a &ldquo;real&rdquo; backend engineer. It requires a checklist &mdash;
-          which is what this is.
+          watch it. None of it requires being a real backend engineer. It requires a checklist, which is what this is.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>The ten moves ↓</h3>
         <ol>
-          <li><span class="pill read">read</span> <a href="#h1">See the danger — the key in the browser</a></li>
-          <li><span class="pill setup">setup</span> <a href="#h2">Move the call to a serverless route</a></li>
-          <li><span class="pill secure">secure</span> <a href="#h3">Put the key in an env var, never a file</a></li>
-          <li><span class="pill guard">guard</span> <a href="#h4">Rate-limit the door</a></li>
-          <li><span class="pill guard">guard</span> <a href="#h5">Cap the spend before it caps you</a></li>
-          <li><span class="pill guard">guard</span> <a href="#h6">Add a timeout and a max-tokens ceiling</a></li>
-          <li><span class="pill ship">ship</span> <a href="#h7">Deploy in one command</a></li>
-          <li><span class="pill secure">secure</span> <a href="#h8">Wire the secret in the dashboard, not the repo</a></li>
-          <li><span class="pill ship">ship</span> <a href="#h9">Watch it — logs, spend, and a status ping</a></li>
-          <li><span class="pill ship">ship</span> <a href="#h10">Run the pre-ship gate before you send the link</a></li>
+          <li><span class="toc-line"><span class="pill read">read</span> <a href="#h1">See the danger. The key in the browser</a></span></li>
+          <li><span class="toc-line"><span class="pill setup">setup</span> <a href="#h2">Move the call to a serverless route</a></span></li>
+          <li><span class="toc-line"><span class="pill secure">secure</span> <a href="#h3">Put the key in an env var, never a file</a></span></li>
+          <li><span class="toc-line"><span class="pill guard">guard</span> <a href="#h4">Rate-limit the door</a></span></li>
+          <li><span class="toc-line"><span class="pill guard">guard</span> <a href="#h5">Cap the spend before it caps you</a></span></li>
+          <li><span class="toc-line"><span class="pill guard">guard</span> <a href="#h6">Add a timeout and a max-tokens ceiling</a></span></li>
+          <li><span class="toc-line"><span class="pill ship">ship</span> <a href="#h7">Deploy in one command</a></span></li>
+          <li><span class="toc-line"><span class="pill secure">secure</span> <a href="#h8">Wire the secret in the dashboard, not the repo</a></span></li>
+          <li><span class="toc-line"><span class="pill ship">ship</span> <a href="#h9">Watch it. Logs, spend, and a status ping</a></span></li>
+          <li><span class="toc-line"><span class="pill ship">ship</span> <a href="#h10">Run the pre-ship gate before you send the link</a></span></li>
         </ol>
       </aside>
     </section>
@@ -977,47 +989,47 @@
             <div class="dc-body">
               <div class="dc-score"><b id="dc-n">0</b><span> / 4 guards</span></div>
               <div class="dc-bar"><i id="dc-bar"></i></div>
-              <button class="dc-btn" id="dc-btn">Locked — 4 guards required</button>
+              <button class="dc-btn" id="dc-btn">Locked. 4 guards required</button>
             </div>
           </div>
         </div>
       </div>
 
       <div class="demo-foot">
-        <span class="verdict-line" id="verdict"><b>Right now you&rsquo;re exposed.</b> The key&rsquo;s in the browser, the endpoint is open, there&rsquo;s no ceiling on spend. Flip all four guards and the gate goes green &mdash; that&rsquo;s the difference between &ldquo;it works on my machine&rdquo; and &ldquo;it&rsquo;s safe to hand to a stranger.&rdquo;</span>
+        <span class="verdict-line" id="verdict"><b>Right now you&rsquo;re exposed.</b> The key&rsquo;s in the browser, the endpoint is open, there&rsquo;s no ceiling on spend. Flip all four guards and the gate goes green. That is the difference between a local demo and something safe to hand to a stranger.</span>
         <span class="hint">flip me ↑</span>
       </div>
     </div>
 
     <!-- MOVE 1 -->
-    <article class="hack" id="h1" style="margin-top:3rem;">
+    <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>See the danger &mdash; the key is in the browser. <span class="pill read">read</span></h2>
+        <h2>See the danger. The key is in the browser. <span class="pill read">read</span></h2>
         <p>
-          Almost every &ldquo;my first AI app&rdquo; makes the same call: the browser hits the model API directly,
-          with the key in the frontend code. On <code>localhost</code> that&rsquo;s invisible and harmless. The
-          second it&rsquo;s deployed, that key is shipped to every visitor &mdash; it&rsquo;s in the Network tab, in
+          Almost every first AI app makes the same call: the browser hits the model API directly,
+          with the key in the frontend code. On <code>localhost</code> that is invisible and harmless. The
+          second it is deployed, that key is shipped to every visitor. It is in the Network tab, in
           the bundle, one right-click away. Someone copies it, points it at their own script, and your key is now
           funding their side project until you notice the bill.
         </p>
         <p>
-          This isn&rsquo;t a hypothetical you can defer. A leaked key gets scraped by bots within hours &mdash;
-          there are literally crawlers watching public deploys for exactly this. The fix is the spine of everything
-          below: <strong>the browser never sees the key.</strong> The browser talks to <em>your</em> server; your
+          This is not a hypothetical you can defer. A leaked key gets scraped by bots within hours.
+          There are crawlers watching public deploys for exactly this. The fix is the spine of everything
+          below: <strong>the browser never sees the key.</strong> The browser talks to <em>your</em> server. Your
           server talks to the model.
         </p>
         <div class="anat" aria-label="exposed versus shipped">
           <div class="blk bad">
             <div class="tag"><span class="dot"></span>exposed</div>
-            <p><em>The browser calls the model &mdash; the key ships to every visitor.</em> <code>fetch(anthropic, { headers: { key }})</code> in
-            frontend code = the secret is in the bundle. Free to steal, impossible to un-ship. This is the
-            default, and it&rsquo;s the one thing you must never deploy.</p>
+            <p><em>The browser calls the model. The key ships to every visitor.</em> <code>fetch(anthropic, { headers: { key }})</code> in
+            frontend code means the secret is in the bundle. Free to steal, impossible to un-ship. This is the
+            default, and it is the one thing you must never deploy.</p>
           </div>
           <div class="blk good">
             <div class="tag"><span class="dot"></span>shipped</div>
-            <p><em>The browser calls your server &mdash; the key lives only on the server.</em> Browser → your <code>/api/chat</code> route → the model.
-            The stranger can see your route all day; the key stays behind it. This one move removes ~80% of the
+            <p><em>The browser calls your server. The key lives only on the server.</em> Browser to your <code>/api/chat</code> route, then the model.
+            The stranger can see your route all day. The key stays behind it. This one move removes about 80 percent of the
             risk.</p>
           </div>
         </div>
@@ -1030,18 +1042,18 @@
       <div class="body">
         <h2>Move the call to a serverless route. <span class="pill setup">setup</span></h2>
         <p>
-          You don&rsquo;t need a server you rent and babysit. A <strong>serverless function</strong> is one file
-          that runs on demand &mdash; a folder called <code>api/</code> with a <code>chat.js</code> in it is a
+          You do not need a server you rent and babysit. A <strong>serverless function</strong> is one file
+          that runs on demand. A folder called <code>api/</code> with a <code>chat.js</code> in it is a
           working backend on Vercel, Netlify, and Cloudflare. Ashi&rsquo;s modular habit applies here: this route
-          is one small, self-contained piece that does exactly one thing &mdash; take a message, call the model,
+          is one small, self-contained piece that does exactly one thing. Take a message, call the model,
           return the answer.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">api/chat.js — the whole backend, one file</span></div>
+            <span class="label">api/chat.js, the whole backend, one file</span></div>
 <pre><span class="key">import</span> Anthropic <span class="key">from</span> <span class="str">'@anthropic-ai/sdk'</span>;
 
-<span class="cmt">// the key is read from the environment — never hard-coded</span>
+<span class="cmt">// the key is read from the environment, never hard-coded</span>
 <span class="key">const</span> client = <span class="key">new</span> Anthropic({ apiKey: process.env.<span class="amb">ANTHROPIC_API_KEY</span> });
 
 <span class="key">export default async function</span> <span class="vio">handler</span>(req, res) {
@@ -1059,9 +1071,9 @@
         <div class="tryit">
           <span class="badge">try it</span>
           <div>The frontend change is tiny: swap the direct model call for <code>fetch('/api/chat', &#123; method:
-          'POST', body: JSON.stringify(&#123; text &#125;) &#125;)</code>. Same app, same UI &mdash; the only
+          'POST', body: JSON.stringify(&#123; text &#125;) &#125;)</code>. Same app, same UI. The only
           difference is the request now goes to <b>your</b> door first. Hand this whole move to a coding agent and
-          it&rsquo;s a five-minute refactor.</div>
+          it is a five-minute refactor.</div>
         </div>
       </div>
     </article>
@@ -1070,33 +1082,33 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Put the key in an env var &mdash; never in a file you commit. <span class="pill secure">secure</span></h2>
+        <h2>Put the key in an env var. Never in a file you commit. <span class="pill secure">secure</span></h2>
         <p>
-          Now the key lives on the server &mdash; but <em>how</em> it gets there matters. The rule is absolute:
+          Now the key lives on the server, but <em>how</em> it gets there matters. The rule is absolute:
           the key is an <strong>environment variable</strong>, and it is <strong>never</strong> written into any
-          file that goes to git. The classic disaster is hard-coding it &ldquo;just for now,&rdquo; committing,
-          and pushing &mdash; git remembers forever, even after you delete the line. Bots scan public repos for
+          file that goes to git. The classic disaster is hard-coding it just for now, committing,
+          and pushing. Git remembers forever, even after you delete the line. Bots scan public repos for
           exactly this pattern.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">.env.local (dev) + .gitignore — keep the secret out of git</span></div>
-<pre><span class="cmt"># .env.local — used only on your machine, LISTED in .gitignore</span>
+            <span class="label">.env.local (dev) + .gitignore, keep the secret out of git</span></div>
+<pre><span class="cmt"># .env.local, used only on your machine, LISTED in .gitignore</span>
 <span class="amb">ANTHROPIC_API_KEY</span>=<span class="str">sk-ant-•••••••••••••••••••</span>
 
-<span class="cmt"># .gitignore — this line is not optional</span>
+<span class="cmt"># .gitignore, this line is not optional</span>
 <span class="red">.env*</span>
 
 <span class="cmt"># sanity check before you ever commit:</span>
 <span class="prompt">$</span> git status --ignored | grep env
-<span class="hit">  .env.local   (ignored ✓ — good, it will NOT be pushed)</span></pre>
+<span class="hit">  .env.local   (ignored, good, it will NOT be pushed)</span></pre>
         </div>
         <div class="heads-up">
           <span class="badge">heads up</span>
-          <div>If you <em>already</em> committed a key once, deleting it isn&rsquo;t enough &mdash; it&rsquo;s in
+          <div>If you <em>already</em> committed a key once, deleting it is not enough. It is in
           the git history. <b>Rotate it.</b> Go to the console, revoke the old key, generate a new one. Treat any
           key that ever touched a commit as burned. This is the one panic where Vol. 07&rsquo;s undo book
-          doesn&rsquo;t save you &mdash; the fix is a new key, not a rewind.</div>
+          does not save you. The fix is a new key, not a rewind.</div>
         </div>
       </div>
     </article>
@@ -1107,15 +1119,15 @@
       <div class="body">
         <h2>Rate-limit the door. <span class="pill guard">guard</span></h2>
         <p>
-          The key is safe now &mdash; but the <em>route</em> is wide open. Anyone can hit
+          The key is safe now, but the <em>route</em> is wide open. Anyone can hit
           <code>/api/chat</code> in a loop, and each hit costs you money. A <strong>rate limit</strong> is the
-          bouncer: N requests per minute per visitor, and the (N+1)th gets a polite <code>429</code> instead of a
-          model call. Dray&rsquo;s AI-engineer framing: you&rsquo;re not calling the model on every request &mdash;
-          you&rsquo;re calling it on every <em>allowed</em> request, and you decide what &ldquo;allowed&rdquo; means.
+          bouncer: N requests per minute per visitor, and the next one gets a polite <code>429</code> instead of a
+          model call. Dray&rsquo;s AI-engineer framing: you are not calling the model on every request.
+          You are calling it on every <em>allowed</em> request, and you decide what allowed means.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">api/chat.js — a small in-memory limiter (per IP)</span></div>
+            <span class="label">api/chat.js, a small in-memory limiter (per IP)</span></div>
 <pre><span class="key">const</span> hits = <span class="key">new</span> Map();  <span class="cmt">// ip → [timestamps]</span>
 <span class="key">const</span> LIMIT = <span class="amb">10</span>, WINDOW = <span class="amb">60_000</span>;  <span class="cmt">// 10 / minute</span>
 
@@ -1133,9 +1145,9 @@
         </div>
         <div class="tryit">
           <span class="badge">try it</span>
-          <div>The in-memory version resets whenever the function goes cold &mdash; fine for a demo or a small
+          <div>The in-memory version resets whenever the function goes cold. Fine for a demo or a small
           launch. For anything real, back it with a shared store (Upstash Redis has a drop-in
-          <code>@upstash/ratelimit</code> that&rsquo;s a few lines). Start with the Map, upgrade when you have
+          <code>@upstash/ratelimit</code> that is a few lines). Start with the Map, upgrade when you have
           actual traffic to protect.</div>
         </div>
       </div>
@@ -1148,7 +1160,7 @@
         <h2>Cap the spend before it caps you. <span class="pill guard">guard</span></h2>
         <p>
           Rate-limiting slows one attacker. A <strong>spend cap</strong> is the circuit breaker for everything
-          else &mdash; a bug that loops, a launch that goes viral, ten users who each hit the limit. It&rsquo;s the
+          else: a bug that loops, a launch that goes viral, ten users who each hit the limit. It is the
           same instinct as the budget in Vol. 25 (<a href="../2026-06/cost-and-latency-two-dials-2026-06-25.html">The
           Two Dials</a>), moved up to the account level. Two layers: a hard limit in the console (belt) and a
           rough per-day counter in your route (suspenders).
@@ -1156,11 +1168,11 @@
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">two layers of spend protection</span></div>
-<pre><span class="cmt"># LAYER 1 — the account belt (do this first, in the console):</span>
-<span class="cmt"># Anthropic Console → Billing → set a monthly usage limit + alerts.</span>
+<pre><span class="cmt"># LAYER 1, the account belt (do this first, in the console):</span>
+<span class="cmt"># Anthropic Console, Billing, set a monthly usage limit + alerts.</span>
 <span class="cmt"># This is the hard stop nothing in your code can override.</span>
 
-<span class="cmt"># LAYER 2 — a rough in-app counter (suspenders):</span>
+<span class="cmt"># LAYER 2, a rough in-app counter (suspenders):</span>
 <span class="key">let</span> spentToday = <span class="amb">0</span>, day = <span class="key">new</span> Date().getDate();
 <span class="key">const</span> CAP = <span class="amb">5.00</span>;  <span class="cmt"># dollars/day for this route</span>
 
@@ -1171,8 +1183,8 @@ spentToday += estimateCost(msg.usage);
         </div>
         <div class="heads-up">
           <span class="badge">heads up</span>
-          <div>The console limit is the one that actually saves you &mdash; set it <b>today</b>, before you deploy
-          anything. The in-app counter is approximate and resets on cold starts; treat it as a courtesy brake, not
+          <div>The console limit is the one that actually saves you. Set it <b>today</b>, before you deploy
+          anything. The in-app counter is approximate and resets on cold starts. Treat it as a courtesy brake, not
           the real one. Belt first, suspenders second. Never ship with neither.</div>
         </div>
       </div>
@@ -1196,20 +1208,20 @@ spentToday += estimateCost(msg.usage);
 <pre><span class="key">const</span> msg = <span class="key">await</span> client.messages.create(
   {
     model: <span class="str">'claude-sonnet-5'</span>,
-    max_tokens: <span class="amb">1024</span>,        <span class="cmt"># the token ceiling — can't overrun</span>
+    max_tokens: <span class="amb">1024</span>,        <span class="cmt"># the token ceiling, cannot overrun</span>
     messages: [{ role: <span class="str">'user'</span>, content: clean(req.body.text) }],
   },
-  { timeout: <span class="amb">20_000</span> }         <span class="cmt"># 20s wall-clock — no hanging call</span>
+  { timeout: <span class="amb">20_000</span> }         <span class="cmt"># 20s wall-clock, no hanging call</span>
 );
 
-<span class="cmt"># and a length ceiling on INPUT too — trim what users can send:</span>
+<span class="cmt"># and a length ceiling on INPUT too, trim what users can send:</span>
 <span class="key">function</span> <span class="vio">clean</span>(t) { <span class="key">return</span> String(t || <span class="str">''</span>).slice(<span class="amb">0</span>, <span class="amb">4000</span>); }</pre>
         </div>
         <div class="tryit">
           <span class="badge">try it</span>
           <div>Trimming the <b>input</b> is the quiet one people skip. A user (or a bot) can paste a novel into your
-          text box; without a <code>.slice()</code> you&rsquo;re paying to send all of it to the model. Cap what
-          comes in <em>and</em> what goes out &mdash; both ends of the request have a ceiling.</div>
+          text box. Without a <code>.slice()</code> you are paying to send all of it to the model. Cap what
+          comes in <em>and</em> what goes out. Both ends of the request have a ceiling.</div>
         </div>
       </div>
     </article>
@@ -1220,14 +1232,14 @@ spentToday += estimateCost(msg.usage);
       <div class="body">
         <h2>Deploy in one command. <span class="pill ship">ship</span></h2>
         <p>
-          Here&rsquo;s the part that feels like it should be hard and isn&rsquo;t. With the guards in place, going
-          live is a single command &mdash; Bailey&rsquo;s whole prototyping ethos is that the distance from
+          Here is the part that feels like it should be hard and is not. With the guards in place, going
+          live is a single command. Bailey&rsquo;s whole prototyping ethos is that the distance from
           &ldquo;runs locally&rdquo; to &ldquo;has a URL&rdquo; should be seconds, not a DevOps project. Vercel,
           Netlify, and Cloudflare Pages all detect the framework, build it, and hand you a live HTTPS URL.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">localhost → the internet, one command</span></div>
+            <span class="label">localhost to the internet, one command</span></div>
 <pre><span class="prompt">$</span> npm i -g vercel
 <span class="prompt">$</span> vercel
 <span class="out">? Set up and deploy? yes</span>
@@ -1241,7 +1253,7 @@ spentToday += estimateCost(msg.usage);
         </div>
         <div class="tryit">
           <span class="badge">try it</span>
-          <div>Connect the repo to Vercel once and every <code>git push</code> auto-deploys &mdash; which is the
+          <div>Connect the repo to Vercel once and every <code>git push</code> auto-deploys. That is the
           real reason &ldquo;we aren&rsquo;t pushing to git yet, but it&rsquo;s coming&rdquo; matters. The moment
           this notebook is a repo, shipping a new entry becomes: commit, push, done. The deploy pipeline is waiting
           for the git step.</div>
@@ -1255,20 +1267,20 @@ spentToday += estimateCost(msg.usage);
       <div class="body">
         <h2>Wire the secret in the dashboard, not the repo. <span class="pill secure">secure</span></h2>
         <p>
-          Your <code>.env.local</code> stays on your machine (Move 3) &mdash; so the deployed function has no key
+          Your <code>.env.local</code> stays on your machine (Move 3), so the deployed function has no key
           unless you give it one, in the right place. Every host has an <strong>Environment Variables</strong>
-          panel in the project dashboard. That&rsquo;s where the production key goes. It&rsquo;s encrypted, it&rsquo;s
+          panel in the project dashboard. That is where the production key goes. It is encrypted, it is
           never in the code, and you can rotate it without touching a line.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">set the production secret — CLI or dashboard</span></div>
-<pre><span class="cmt"># option A — one command:</span>
+            <span class="label">set the production secret, CLI or dashboard</span></div>
+<pre><span class="cmt"># option A, one command:</span>
 <span class="prompt">$</span> vercel env add <span class="amb">ANTHROPIC_API_KEY</span> production
 <span class="out">? Value:  sk-ant-••••••••••••  (paste; hidden)</span>
-<span class="hit">✅  Added — encrypted, injected at runtime, not in the repo</span>
+<span class="hit">Added. Encrypted, injected at runtime, not in the repo</span>
 
-<span class="cmt"># option B — dashboard:</span>
+<span class="cmt"># option B, dashboard:</span>
 <span class="cmt"># Project → Settings → Environment Variables → Add</span>
 <span class="cmt">#   Name: ANTHROPIC_API_KEY   Value: sk-ant-...   Env: Production</span>
 
@@ -1276,7 +1288,7 @@ spentToday += estimateCost(msg.usage);
         </div>
         <div class="heads-up">
           <span class="badge">heads up</span>
-          <div>Setting the env var does <b>not</b> apply to the already-live build &mdash; you have to redeploy
+          <div>Setting the env var does <b>not</b> apply to the already-live build. You have to redeploy
           after adding it, or the function still has no key and every call 500s. First-deploy checklist: add the
           secret, <em>then</em> ship. If your live app throws auth errors, this is almost always why.</div>
         </div>
@@ -1287,9 +1299,9 @@ spentToday += estimateCost(msg.usage);
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Watch it &mdash; logs, spend, and a one-line status ping. <span class="pill ship">ship</span></h2>
+        <h2>Watch it. Logs, spend, and a one-line status ping. <span class="pill ship">ship</span></h2>
         <p>
-          Shipped isn&rsquo;t done &mdash; shipped is when you start <em>watching</em>. Cal&rsquo;s open-notebook
+          Shipped is not done. Shipped is when you start <em>watching</em>. Cal&rsquo;s open-notebook
           habit is the right one here: keep the logs open for the first day like a diary and actually read what
           real traffic does to your assumptions. Three things to watch, all free: the function logs, the billing
           dashboard, and a dead-simple health endpoint.
@@ -1297,23 +1309,23 @@ spentToday += estimateCost(msg.usage);
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">the three things you watch on day one</span></div>
-<pre><span class="cmt"># 1 — live function logs (tail them like a heartbeat):</span>
+<pre><span class="cmt"># 1, live function logs (tail them like a heartbeat):</span>
 <span class="prompt">$</span> vercel logs your-app.vercel.app --follow
-<span class="out">POST /api/chat  200  1.2s   (real user ✓)</span>
-<span class="out">POST /api/chat  429  0.0s   (rate limit held ✓)</span>
+<span class="out">POST /api/chat  200  1.2s   (real user)</span>
+<span class="out">POST /api/chat  429  0.0s   (rate limit held)</span>
 
-<span class="cmt"># 2 — spend: Anthropic Console → Usage. check it once a day.</span>
+<span class="cmt"># 2, spend: Anthropic Console, Usage. Check it once a day.</span>
 
-<span class="cmt"># 3 — a status ping anyone can hit, no key, no cost:</span>
+<span class="cmt"># 3, a status ping anyone can hit, no key, no cost:</span>
 <span class="cmt">// api/health.js</span>
 <span class="key">export default</span> (req, res) =&gt; res.json({ ok: <span class="key">true</span>, ts: Date.now() });</pre>
         </div>
         <div class="tryit">
           <span class="badge">try it</span>
-          <div>The <code>429</code>s in your logs are <b>good news</b> &mdash; that&rsquo;s a guard doing its job,
+          <div>The <code>429</code>s in your logs are <b>good news</b>. That is a guard doing its job,
           logged in real time. The first time you see one fire against actual traffic instead of your own test, that
-          abstract &ldquo;rate limit&rdquo; becomes a real thing you built that&rsquo;s protecting a real wallet.
-          That&rsquo;s the moment it stops being a tutorial.</div>
+          abstract rate limit becomes a real thing you built that is protecting a real wallet.
+          That is the moment it stops being a tutorial.</div>
         </div>
       </div>
     </article>
@@ -1324,24 +1336,26 @@ spentToday += estimateCost(msg.usage);
       <div class="body">
         <h2>Run the pre-ship gate before you send the link. <span class="pill ship">ship</span></h2>
         <p>
-          Same discipline as grading model output on a rubric (Vol. 24) &mdash; don&rsquo;t <em>feel</em> ready,
-          <em>check</em> ready. Before you paste that URL into a text, run the four guards as a literal checklist.
-          It takes ninety seconds and it&rsquo;s the difference between a clean launch and a story that starts with
-          &ldquo;so I woke up to an email from Anthropic.&rdquo;
+          Same discipline as grading model output on a rubric (Vol. 24). Do not <em>feel</em> ready.
+          <em>Check</em> ready. Before you paste that URL into a text, run the four guards as a literal checklist.
+          It takes ninety seconds and it is the difference between a clean launch and a story that starts with
+          waking up to an email from Anthropic.
         </p>
+        <div class="table-wrap">
         <table class="ptable" aria-label="pre-ship gate">
           <thead>
             <tr><th>Guard</th><th>The check</th><th>Ready?</th></tr>
           </thead>
           <tbody>
-            <tr><td class="trait">Key server-side</td><td>Network tab shows a call to <code>/api/*</code>, never to the model directly. No <code>sk-ant</code> in the bundle.</td><td class="yes">✓ ship</td></tr>
-            <tr><td class="trait">Rate limit</td><td>Hammer the endpoint 15× fast — request 11+ returns <code>429</code>.</td><td class="yes">✓ ship</td></tr>
-            <tr><td class="trait">Spend cap</td><td>Console monthly limit set + alert email on. The hard stop exists.</td><td class="yes">✓ ship</td></tr>
-            <tr><td class="trait">Timeout + ceilings</td><td><code>max_tokens</code> set, request <code>timeout</code> set, input <code>.slice()</code>d.</td><td class="yes">✓ ship</td></tr>
-            <tr><td class="trait">Any guard missing</td><td>Key in browser, open endpoint, no cap, or no timeout.</td><td class="no">✗ hold</td></tr>
+            <tr><td class="trait">Key server-side</td><td>Network tab shows a call to <code>/api/*</code>, never to the model directly. No <code>sk-ant</code> in the bundle.</td><td class="yes">ship</td></tr>
+            <tr><td class="trait">Rate limit</td><td>Hammer the endpoint 15 times fast. Request 11 and after returns <code>429</code>.</td><td class="yes">ship</td></tr>
+            <tr><td class="trait">Spend cap</td><td>Console monthly limit set + alert email on. The hard stop exists.</td><td class="yes">ship</td></tr>
+            <tr><td class="trait">Timeout + ceilings</td><td><code>max_tokens</code> set, request <code>timeout</code> set, input <code>.slice()</code>d.</td><td class="yes">ship</td></tr>
+            <tr><td class="trait">Any guard missing</td><td>Key in browser, open endpoint, no cap, or no timeout.</td><td class="no">hold</td></tr>
           </tbody>
         </table>
-        <p class="scribble">four green checks, then send the link — not before.</p>
+        </div>
+        <p class="scribble">four green checks, then send the link. Not before.</p>
       </div>
     </article>
 
@@ -1373,10 +1387,10 @@ spentToday += estimateCost(msg.usage);
         </div>
       </div>
       <div class="phone-cap">
-        <p>This is what &ldquo;done&rdquo; looks like: four green guards, a real URL, and a spend number you can
-        glance at from your phone. <strong>The app isn&rsquo;t safe because it&rsquo;s clever</strong> &mdash;
-        it&rsquo;s safe because four boring checks are standing between a stranger and your bill.</p>
-        <p class="scribble">the guards are the product — the model call was the easy part.</p>
+        <p>This is what done looks like: four green guards, a real URL, and a spend number you can
+        glance at from your phone. <strong>The app is not safe because it is clever.</strong>
+        It is safe because four boring checks are standing between a stranger and your bill.</p>
+        <p class="scribble">the guards are the product. The model call was the easy part.</p>
       </div>
     </div>
 
@@ -1427,7 +1441,7 @@ spentToday += estimateCost(msg.usage);
     <footer class="sig">
       <div class="name">
         —Lupo
-        <small>The Mess is the Method · Field Notebook · Vol. 32 · localhost → live</small>
+        <small>The Mess is the Method · Field Notebook · Vol. 32 · localhost to live</small>
       </div>
       <div class="end">
         built on the <code>ship-it</code> checklist<br />
@@ -1447,10 +1461,10 @@ spentToday += estimateCost(msg.usage);
       var verdict = document.getElementById('verdict');
 
       var messages = {
-        0: '<b>Right now you’re exposed.</b> The key’s in the browser, the endpoint is open, there’s no ceiling on spend. Flip all four guards and the gate goes green — that’s the difference between “it works on my machine” and “it’s safe to hand to a stranger.”',
-        1: '<b>One guard down, three to go.</b> Better — but a single guard isn’t a launch. A safe deploy is the whole set, not the best one.',
+        0: '<b>Right now you are exposed.</b> The key is in the browser, the endpoint is open, there is no ceiling on spend. Flip all four guards and the gate goes green. That is the difference between a local demo and something safe to hand to a stranger.',
+        1: '<b>One guard down, three to go.</b> Better, but a single guard is not a launch. A safe deploy is the whole set, not the best one.',
         2: '<b>Halfway.</b> The key and the door might be handled, but an open spend cap or a missing timeout is still a bill waiting to happen.',
-        3: '<b>So close.</b> Three guards up. The one you skipped is exactly the gap a bot or a bug walks through. Don’t ship at 3/4.',
+        3: '<b>So close.</b> Three guards up. The one you skipped is exactly the gap a bot or a bug walks through. Do not ship at 3 of 4.',
         4: '<b>Green. Ship it.</b> Key server-side, door rate-limited, spend capped, requests bounded. This is the difference between a demo and something you can safely hand to a stranger. Send the link.'
       };
 
@@ -1459,7 +1473,7 @@ spentToday += estimateCost(msg.usage);
         nEl.textContent = on;
         barEl.style.width = (on / 4 * 100) + '%';
         dc.classList.toggle('ready', on === 4);
-        btnEl.textContent = on === 4 ? 'Deploy to production →' : ('Locked — ' + (4 - on) + ' guard' + (4 - on === 1 ? '' : 's') + ' left');
+        btnEl.textContent = on === 4 ? 'Deploy to production' : ('Locked. ' + (4 - on) + ' guard' + (4 - on === 1 ? '' : 's') + ' left');
         verdict.innerHTML = messages[on];
       }
 
