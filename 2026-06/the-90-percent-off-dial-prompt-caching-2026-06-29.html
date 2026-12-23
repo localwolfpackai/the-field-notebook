@@ -590,12 +590,12 @@
     .meter .mh b { font-size: 0.94rem; color: var(--ink); letter-spacing: 0; text-transform: none; }
     .meter .track { height: 0.85rem; border-radius: 999px; background: var(--paper-deep); overflow: hidden; }
     .meter .fill {
-      height: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, var(--spend) 0%, oklch(0.7 0.15 35) 100%);
+      display: block; height: 100%; border-radius: 999px;
+      background: var(--spend);
       transition: width 0.55s var(--ease-paper), background 0.4s;
     }
     .ledger.warm .meter .fill {
-      background: linear-gradient(90deg, var(--cache) 0%, oklch(0.66 0.13 150) 100%);
+      background: var(--cache);
     }
     .demo .demo-foot {
       display: flex; gap: 0.6rem; align-items: center;
@@ -721,8 +721,9 @@
       z-index: 3;
     }
     .phone .s-head {
-      background: linear-gradient(140deg, var(--cache) 0%, var(--accent) 150%);
-      padding: 1.9rem 1.1rem 1rem; color: oklch(0.99 0 0);
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 1.9rem 1.1rem 1rem; color: var(--ink);
     }
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.05rem; line-height: 1.15; }
     .phone .s-head .k { font-family: 'Geist Mono', monospace; font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; }
