@@ -97,7 +97,7 @@ Agents drift. Left alone they invent new colors and cram sentences into tiny lab
 - **Oct 4 to 8.** Jules audited the design. Cursor fixed the spacing and the missing keyboard focus.
 - **Jul 25.** All 34 guides went public.
 
-**Still messy:** the index needs a phone pass, and a few guides still wear the old label colors.
+**Still messy:** a few guides still wear the old label colors, and 13 have gradients that need to go.
 
 ## Run it yourself
 
