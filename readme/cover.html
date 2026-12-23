@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>README cover · The Field Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<!-- 1280 by 640 artboard. Screenshot .cover at 2x to get cover.webp, or at 1x for social-preview.png. The three images are real screenshots of demos in the guides. -->
+<style>
+  :root {
+    --ink: oklch(0.20 0.01 60);
+    --ink-soft: oklch(0.42 0.015 60);
+    --paper: oklch(0.985 0.012 85);
+    --line: oklch(0.86 0.03 80);
+    --margin: oklch(0.70 0.13 27);
+    --margin-soft: oklch(0.92 0.06 27);
+    --accent: oklch(0.49 0.19 264);
+    --amber: oklch(0.74 0.13 68);
+    --amber-wash: oklch(0.94 0.09 90);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  body { background: var(--paper); overflow-x: auto; }
+  .cover {
+    position: relative; width: 1280px; height: 640px; overflow: hidden;
+    color: var(--ink); text-align: center;
+    background:
+      linear-gradient(to right, transparent 71px, var(--margin-soft) 71px 73px, transparent 73px),
+      repeating-linear-gradient(to bottom, transparent 0 35px, oklch(0.86 0.03 80 / 0.55) 35px 36px),
+      var(--paper);
+  }
+  h1 {
+    padding-top: 50px;
+    font: 800 104px/1 'Geist', sans-serif; letter-spacing: -0.045em;
+  }
+  h1 span { background: linear-gradient(to bottom, transparent 58%, var(--amber-wash) 58% 94%, transparent 94%); padding-inline: 0.08em; }
+  p { margin-top: 20px; font: 500 28px/1.35 'Inter', sans-serif; letter-spacing: -0.015em; color: var(--ink-soft); }
+  .shot { position: absolute; }
+  .shot img { display: block; width: 100%; border-radius: 14px; box-shadow: 0 30px 60px -24px oklch(0.40 0.06 80 / 0.5); }
+  .shot::before {
+    content: ""; position: absolute; z-index: 1; top: -13px; left: 50%; width: 104px; height: 28px; margin-left: -52px;
+    background: oklch(0.74 0.13 68 / 0.5); transform: rotate(-2deg);
+  }
+  .left { width: 540px; left: -26px; top: 306px; transform: rotate(-5deg); }
+  .right { width: 540px; right: -26px; top: 306px; transform: rotate(5deg); }
+  .mid { width: 580px; left: 350px; top: 280px; }
+</style>
+</head>
+<body>
+  <main class="cover">
+    <h1>The <span>Field Notebook</span></h1>
+    <p>34 guides to building with AI. Break the demos, keep the code.</p>
+    <div class="shot left"><img src="injection.webp" alt="A support bot demo that has just been talked out of its rules" /></div>
+    <div class="shot right"><img src="tokens.webp" alt="A design token demo with sliders that restyle one card" /></div>
+    <div class="shot mid"><img src="refund.webp" alt="An agent demo paused before a $340 refund, asking for approval" /></div>
+  </main>
+</body>
+</html>
